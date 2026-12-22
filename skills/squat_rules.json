@@ -1,0 +1,993 @@
+{
+  "skill_id": "squatlens.reference.low_bar_squat",
+  "version": "1.0.0",
+  "status": "extracted_not_runtime_integrated",
+  "title": "Document-grounded low-bar squat assessment",
+  "source_document": {
+    "filename": "AI_Engineer_Hiring_Assignment.pdf",
+    "reference_title": "The Squat",
+    "reference_pages": [
+      1,
+      35
+    ],
+    "combined_pdf_pages": [
+      4,
+      38
+    ],
+    "page_mapping": "combined_pdf_page = reference_page + 3",
+    "review_note": "Reviewed text of all 35 reference pages and inspected key figures 2-1, 2-5, 2-13, 2-19, 2-22 and 2-23. Rules paraphrase the assigned reference; no external coaching standard is added."
+  },
+  "scope": {
+    "target_variant": "low-bar back squat as described in the reference",
+    "supported_input": "single-person fixed-camera side-view barbell squat recording",
+    "not_a_medical_assessment": true,
+    "context_policy": "Record variant and load context as known or unknown. Never assume a high-bar, front or paused squat is unsafe or incorrect based on differences from this low-bar teaching method."
+  },
+  "results": {
+    "meets_standard": "Reliable evidence supports the stated document criterion within the disclosed observation limits.",
+    "does_not_meet_standard": "Reliable evidence demonstrates a clear contradiction of the applicable criterion.",
+    "cannot_assess": "The criterion is not observable, context is missing, evidence is ambiguous, its numeric acceptance limit is unspecified, or the evaluator is unimplemented."
+  },
+  "agent_instructions": [
+    "Use this skill as the only source of squat standards. Read the actual rule records on every analysis; identify the skill version in the output.",
+    "For every detected rep, evaluate all scope=rep rules; give scope=set rules once per video. No detected complete reps means no invented rep findings.",
+    "Use actual video evidence, not generic coaching advice, guessed measurements, fabricated confidence or source pages.",
+    "Run required evidence gates before classification. A missing, false, unknown or unverified gate yields cannot_assess. Missing data is not zero.",
+    "Preserve measurement type and uncertainty: image_observed (visible image feature tracked by a model or human), pose_estimated (model joint estimate), derived (calculation from named inputs), unavailable. An image-observed tracking point is not ground truth.",
+    "Only classify qualitative observations if a supported and verified evidence path provides an explicit allowed observation value. An LLM must not self-certify evidence. If automatic reliability has not been demonstrated, return cannot_assess and optionally show the measurement as descriptive.",
+    "For signed_interval, require a defensible interval using the named metric and correct anatomical landmarks or a validated substitute. A pose visibility score is not an error interval. Respect the configured comparison boundary; if it overlaps the interval, return cannot_assess.",
+    "For measurement_only and always_cannot_assess, return cannot_assess even when descriptive measurements are available; optionally show those measurements. Never force a binary score for unavailable criteria.",
+    "Keep verdict, rule id, citation, exact evidence timestamps and raw measurements fixed when a language model rewrites explanations. Reject invalid output and fall back to the rule feedback. Do not grant a medical safety certification.",
+    "Summarize counts of meets_standard, does_not_meet_standard and cannot_assess separately. Do not let unknown findings count as either passing or failing, and do not generate an unsupported numeric safety/form score.",
+    "If pose or bar tracking fails halfway, expose gaps and label the affected findings cannot_assess. Do not draw a continuous observed path through guessed points.",
+    "State whether any human verification or manual initialization was used. A recorded demo or synthetic fixture is not evidence of the live video pipeline."
+  ],
+  "engineering_policy": {
+    "source": "Implementation choices, not reference standards",
+    "coordinate_system": "Use floor-aligned, aspect-corrected image pixels; x increases right and y down. Convert normalized pose coordinates using the actual frame width and height before geometry. If camera roll or zoom is not reliably corrected, abstain from affected metrics.",
+    "evidence_quality": "Visibility, coverage, tracking stability, rep boundaries, and camera checks must be validated on real clips. Numerical thresholds for these quality gates are deliberately not defined by this source-extraction artifact; document any later tuning separately.",
+    "observation_types": [
+      "image_observed",
+      "pose_estimated",
+      "derived",
+      "unavailable"
+    ],
+    "qualitative_acceptance": "No invented numeric tolerance or geometry-to-form heuristic is part of the document. A verified qualitative observation may be based on visibly unambiguous movement; near-boundary or unsupported cases abstain.",
+    "partial_coverage": "Only assert whole-rep findings if reliable evidence covers the required phase. Record missing intervals; no interpolation presented as observed.",
+    "rule_changes": "Update version and source citation when a criterion changes; analysis engine must reload skill and re-evaluate stored evidence rather than hard-code rule thresholds."
+  },
+  "finding_contract": {
+    "required_fields": [
+      "rep_id",
+      "rule_id",
+      "skill_version",
+      "source",
+      "result",
+      "evidence",
+      "explanation",
+      "feedback",
+      "uncertainty"
+    ],
+    "rep_id": "Integer >= 1 for a rep finding; null for a set finding.",
+    "source": "Copy the rule source verbatim from this skill.",
+    "evidence": "Array of evidence records with frame_index, timestamp_s, measurement_key, value (number/string/null), unit (string/null), observation_type, and uncertainty. Use [] when no reliable timestamp exists; do not fabricate one.",
+    "result_enum": [
+      "meets_standard",
+      "does_not_meet_standard",
+      "cannot_assess"
+    ],
+    "note": "If a criterion cannot be assessed but a reliable proxy exists, include it as a descriptive measurement with its own label and uncertainty."
+  },
+  "rules": [
+    {
+      "id": "SQ01",
+      "name": "Squat depth below parallel",
+      "scope": "rep",
+      "source": {
+        "reference_pages": [
+          2,
+          15,
+          17,
+          33,
+          35
+        ],
+        "combined_pdf_pages": [
+          5,
+          18,
+          20,
+          36,
+          38
+        ],
+        "sections": [
+          "Figure 2-1: profile depth landmarks",
+          "Squat Depth – Safety and Importance",
+          "Figure 2-10",
+          "The Important Things You’re Going to Do Wrong: Depth"
+        ]
+      },
+      "standard": "The hip-crease landmark must descend lower than the upper edge of the patella at the bottom of the squat. Equality is not below parallel.",
+      "side_view_assessability": "conditional",
+      "evaluation": {
+        "kind": "signed_interval",
+        "requires": [
+          "valid_side_view",
+          "level_or_rectified_floor",
+          "reliable_bottom_frame",
+          "anatomical_depth_landmarks_or_validated_proxy",
+          "usable_error_bound"
+        ],
+        "metric_key": "depth_margin_px",
+        "operator": ">",
+        "boundary": 0,
+        "boundary_origin": "document: geometric comparison, not a chosen tolerance",
+        "interval_keys": [
+          "lower",
+          "upper"
+        ],
+        "meets_when": "lower > boundary",
+        "does_not_meet_when": "upper <= boundary",
+        "otherwise": "cannot_assess"
+      },
+      "evidence": {
+        "phase": "bottom",
+        "metric": "depth_margin_px",
+        "unit": "px",
+        "definition": "Floor-aligned image vertical coordinate (positive downward) of hip crease minus that of top of patella. If only joint-center pose landmarks exist, publish their difference separately as a proxy."
+      },
+      "feedback": {
+        "meets_standard": "The available evidence places the hip crease below the top of the kneecap at the bottom.",
+        "does_not_meet_standard": "Review the bottom position against the reference depth landmarks; compare the hip crease with the top of the kneecap.",
+        "cannot_assess": "Record a clear side view with the hip crease and kneecap visible, or have a qualified reviewer confirm the landmarks."
+      },
+      "limitations": "Pose-estimated hip and knee centers are not the exact source landmarks. Model visibility is not a pixel error bound. Do not use joint-center sign alone to assert compliance."
+    },
+    {
+      "id": "SQ02",
+      "name": "Vertical bar path",
+      "scope": "rep",
+      "source": {
+        "reference_pages": [
+          6,
+          7,
+          11
+        ],
+        "combined_pdf_pages": [
+          9,
+          10,
+          14
+        ],
+        "sections": [
+          "Loaded Human Movement",
+          "Figure 2-3",
+          "Bar alignment through the range of motion"
+        ]
+      },
+      "standard": "The reference favors a vertically traveling bar with minimal horizontal movement. It does not specify an allowable drift distance.",
+      "side_view_assessability": "conditional",
+      "evaluation": {
+        "kind": "verified_observation",
+        "requires": [
+          "valid_side_view",
+          "level_or_rectified_floor",
+          "stable_camera_or_validated_stabilization",
+          "direct_bar_tracking",
+          "reliable_rep_coverage",
+          "verified_visual_observation"
+        ],
+        "observation_key": "bar_path_classification",
+        "meets_values": [
+          "vertical_within_verified_video_resolution"
+        ],
+        "does_not_meet_values": [
+          "clear_nonvertical_excursion"
+        ],
+        "default_result": "cannot_assess"
+      },
+      "evidence": {
+        "phase": "entire_rep",
+        "metrics": [
+          "bar_horizontal_range_px",
+          "bar_vertical_range_px"
+        ],
+        "unit": "px",
+        "definition": "Track the same visible bar end or plate-hub center across the rep; report max x minus min x after floor alignment, with tracking gaps and the extremum timestamp."
+      },
+      "feedback": {
+        "meets_standard": "The tracked bar remains approximately vertical at the available video resolution.",
+        "does_not_meet_standard": "Review the timestamp of the clearly visible horizontal bar movement and compare the path to the reference vertical line.",
+        "cannot_assess": "The bar path is not sufficiently visible or verified. Use a fixed side camera with the plate hub in view."
+      },
+      "limitations": "No source tolerance in pixels, centimeters or percentage. Shoulder landmarks cannot substitute for a measured bar. Small deviations, shaky footage and unverified qualitative classifications remain cannot assess."
+    },
+    {
+      "id": "SQ03",
+      "name": "Bar alignment over midfoot",
+      "scope": "rep",
+      "source": {
+        "reference_pages": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          32
+        ],
+        "combined_pdf_pages": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          35
+        ],
+        "sections": [
+          "Figure 2-4",
+          "Figure 2-5",
+          "Figure 2-6",
+          "Loaded Human Movement",
+          "Figure 2-22"
+        ]
+      },
+      "standard": "The reference favors alignment of a heavily loaded bar above the midpoint of the shoe sole; it explicitly allows that a lighter bar may appear forward while the combined system remains balanced.",
+      "side_view_assessability": "conditional",
+      "evaluation": {
+        "kind": "verified_observation",
+        "requires": [
+          "valid_side_view",
+          "level_or_rectified_floor",
+          "stable_camera_or_validated_stabilization",
+          "direct_bar_tracking",
+          "visible_sole_endpoints",
+          "reliable_rep_coverage",
+          "known_relevant_load_context",
+          "verified_visual_observation"
+        ],
+        "observation_key": "midfoot_alignment_classification",
+        "meets_values": [
+          "aligned_within_verified_video_resolution"
+        ],
+        "does_not_meet_values": [
+          "clear_misalignment_under_relevant_heavy_load"
+        ],
+        "default_result": "cannot_assess"
+      },
+      "evidence": {
+        "phase": "entire_rep",
+        "metrics": [
+          "bar_midfoot_offset_px",
+          "max_abs_bar_midfoot_offset_px"
+        ],
+        "unit": "px",
+        "definition": "Midfoot x is halfway between the visible heel and forefoot ends of the shoe sole, not the ankle. Signed bar offset is bar x minus midpoint x; record facing direction before calling it forward/back."
+      },
+      "feedback": {
+        "meets_standard": "The bar aligns with the visible midfoot at the available resolution under the relevant load context.",
+        "does_not_meet_standard": "Review the identified bar-to-midfoot offset and the reference balance diagram.",
+        "cannot_assess": "Show the feet and bar in a stable side view and provide the load context; alignment alone does not establish actual balance."
+      },
+      "limitations": "If load context is unknown or light-load offset is ambiguous, report geometry without classifying. Do not infer body center of mass or force distribution from this video."
+    },
+    {
+      "id": "SQ04",
+      "name": "Diagnostic joint and torso angles",
+      "scope": "rep",
+      "source": {
+        "reference_pages": [
+          9,
+          11
+        ],
+        "combined_pdf_pages": [
+          12,
+          14
+        ],
+        "sections": [
+          "Figure 2-5",
+          "Loaded Human Movement: diagnostic angles"
+        ]
+      },
+      "standard": "The hip, knee and back angles describe the relationship between torso, thigh, lower leg and floor; the document defines these angles but gives no universal pass/fail values.",
+      "side_view_assessability": "measurement_only",
+      "evaluation": {
+        "kind": "measurement_only",
+        "requires": [
+          "valid_side_view",
+          "reliable_pose",
+          "level_or_rectified_floor"
+        ]
+      },
+      "evidence": {
+        "phase": "bottom_and_optional_rep_trace",
+        "metrics": [
+          "hip_angle_deg",
+          "knee_angle_deg",
+          "back_angle_to_floor_deg"
+        ],
+        "unit": "degree",
+        "definition": "Hip: included angle shoulder–hip–knee. Knee: included angle hip–knee–ankle. Back: acute angle between shoulder–hip line and floor, 0 horizontal and 90 vertical. All are 2D pose-derived proxies."
+      },
+      "feedback": {
+        "cannot_assess": "These estimated angles describe motion, not a pass/fail standard by themselves. Review the reference angle diagram."
+      },
+      "limitations": "The shoulder–hip line does not measure spinal curvature. No universal 90-degree knee or 45-degree back-angle rule."
+    },
+    {
+      "id": "SQ05",
+      "name": "Whole-foot contact",
+      "scope": "rep",
+      "source": {
+        "reference_pages": [
+          22,
+          24,
+          32
+        ],
+        "combined_pdf_pages": [
+          25,
+          27,
+          35
+        ],
+        "sections": [
+          "Figure 2-13",
+          "Generating hip drive",
+          "Adding the bar"
+        ]
+      },
+      "standard": "The reference calls for flat feet at the bottom and balance across the feet during the movement.",
+      "side_view_assessability": "conditional",
+      "evaluation": {
+        "kind": "verified_observation",
+        "requires": [
+          "valid_side_view",
+          "visible_heel_and_forefoot",
+          "visible_ground_contact",
+          "reliable_rep_coverage",
+          "verified_visual_observation"
+        ],
+        "observation_key": "foot_contact_classification",
+        "meets_values": [
+          "visible_foot_remains_flat"
+        ],
+        "does_not_meet_values": [
+          "clear_heel_or_forefoot_lift"
+        ],
+        "default_result": "cannot_assess"
+      },
+      "evidence": {
+        "phase": "entire_rep_with_bottom",
+        "observations": [
+          "heel_ground_contact",
+          "forefoot_ground_contact"
+        ],
+        "definition": "Check visible sole contact and any unequivocal lifting from the ground; record the affected side and frame."
+      },
+      "feedback": {
+        "meets_standard": "The visible foot appears flat throughout the observed movement.",
+        "does_not_meet_standard": "Review the frame where the visible sole lifts from the floor; compare it with the reference bottom-position illustration.",
+        "cannot_assess": "Keep the entire shoe and floor in view; contact on an occluded foot cannot be confirmed."
+      },
+      "limitations": "A heel or toe point moving in image coordinates does not prove loss of contact. The other foot and pressure distribution may be hidden."
+    },
+    {
+      "id": "SQ06",
+      "name": "Hip drive at the start of ascent",
+      "scope": "rep",
+      "source": {
+        "reference_pages": [
+          1,
+          22,
+          23,
+          32,
+          35
+        ],
+        "combined_pdf_pages": [
+          4,
+          25,
+          26,
+          35,
+          38
+        ],
+        "sections": [
+          "The Squat",
+          "Generating hip drive",
+          "Figure 2-14",
+          "Adding the bar",
+          "Hip drive: common errors"
+        ]
+      },
+      "standard": "The low-bar teaching method emphasizes the hips rising from the bottom rather than being pushed forward or replacing hip drive with premature chest lift.",
+      "side_view_assessability": "conditional",
+      "evaluation": {
+        "kind": "verified_observation",
+        "requires": [
+          "valid_side_view",
+          "level_or_rectified_floor",
+          "stable_camera_or_validated_stabilization",
+          "reliable_pose",
+          "reliable_bottom_frame",
+          "reliable_early_ascent",
+          "low_bar_context",
+          "verified_visual_observation"
+        ],
+        "observation_key": "hip_drive_visible_motion",
+        "meets_values": [
+          "visible_hip_rise_consistent_with_reference"
+        ],
+        "does_not_meet_values": [
+          "clear_forward_hip_shift_or_premature_chest_lift"
+        ],
+        "default_result": "cannot_assess"
+      },
+      "evidence": {
+        "phase": "bottom_to_early_ascent",
+        "metrics": [
+          "hip_vertical_rise_px",
+          "hip_horizontal_displacement_px",
+          "back_angle_change_deg"
+        ],
+        "definition": "Compare near-side hip and shoulder positions at the bottom and in the first reliable upward segment; use signed, facing-aware displacement and describe visible motion."
+      },
+      "feedback": {
+        "meets_standard": "The visible early ascent is consistent with the reference hip-rise cue; muscle activation is not measured.",
+        "does_not_meet_standard": "Review the early-ascent frames for the observed hip or chest movement against the reference hip-drive illustration.",
+        "cannot_assess": "The bottom and early ascent need clearer landmarks; this recording cannot establish hip drive."
+      },
+      "limitations": "Cannot infer intention, muscle recruitment, strength or forces. There is no fixed source ratio of shoulder vs hip rise or time window."
+    },
+    {
+      "id": "SQ07",
+      "name": "Back angle during the drive out of the bottom",
+      "scope": "rep",
+      "source": {
+        "reference_pages": [
+          13,
+          14,
+          22,
+          32,
+          35
+        ],
+        "combined_pdf_pages": [
+          16,
+          17,
+          25,
+          35,
+          38
+        ],
+        "sections": [
+          "Figure 2-8",
+          "Figure 2-13: unloaded teaching position",
+          "Figure 2-22",
+          "Back angle: common errors"
+        ]
+      },
+      "standard": "The torso inclination should suit bar placement and balance; abrupt excessive forward collapse or a prematurely upright torso can conflict with the low-bar method.",
+      "side_view_assessability": "conditional",
+      "evaluation": {
+        "kind": "verified_observation",
+        "requires": [
+          "valid_side_view",
+          "level_or_rectified_floor",
+          "stable_camera_or_validated_stabilization",
+          "reliable_pose",
+          "reliable_bottom_frame",
+          "reliable_early_ascent",
+          "low_bar_context",
+          "verified_visual_observation"
+        ],
+        "observation_key": "torso_motion_classification",
+        "meets_values": [
+          "visible_inclination_consistent_with_low_bar_reference"
+        ],
+        "does_not_meet_values": [
+          "clear_forward_collapse_or_premature_uprighting"
+        ],
+        "default_result": "cannot_assess"
+      },
+      "evidence": {
+        "phase": "bottom_to_early_ascent",
+        "metrics": [
+          "back_angle_to_floor_deg",
+          "back_angle_change_deg"
+        ],
+        "definition": "Report the floor-relative shoulder–hip proxy at bottom and early ascent, and any clearly visible angle change with its frame."
+      },
+      "feedback": {
+        "meets_standard": "The visible torso motion is consistent with the reference low-bar illustration.",
+        "does_not_meet_standard": "Review the identified change in torso inclination with Figure 2-22.",
+        "cannot_assess": "Torso angle is context-dependent; confirm squat style and capture the shoulder and hip clearly."
+      },
+      "limitations": "About 45° is an illustrative unloaded teaching position, not a fixed loaded-squat threshold. Natural proportion and bar position matter; do not infer injury or spinal loading."
+    },
+    {
+      "id": "SQ08",
+      "name": "Low-bar placement",
+      "scope": "rep",
+      "source": {
+        "reference_pages": [
+          13,
+          14,
+          28,
+          29,
+          30,
+          35
+        ],
+        "combined_pdf_pages": [
+          16,
+          17,
+          31,
+          32,
+          33,
+          38
+        ],
+        "sections": [
+          "Figure 2-8",
+          "Adding the bar",
+          "Figure 2-19",
+          "Bar placement: common errors"
+        ]
+      },
+      "standard": "The preferred low-bar location is immediately below the scapular spine on the posterior shoulder shelf, with the document allowing a higher position when flexibility prevents low-bar placement.",
+      "side_view_assessability": "conditional",
+      "evaluation": {
+        "kind": "verified_observation",
+        "requires": [
+          "visible_bar_to_scapular_anatomy",
+          "low_bar_context",
+          "verified_visual_observation"
+        ],
+        "observation_key": "bar_placement_classification",
+        "meets_values": [
+          "secure_low_bar_location_visually_confirmed"
+        ],
+        "does_not_meet_values": [
+          "clearly_above_low_bar_location"
+        ],
+        "default_result": "cannot_assess"
+      },
+      "evidence": {
+        "phase": "setup_or_stable_top",
+        "observations": [
+          "bar_position_relative_to_scapular_spine"
+        ],
+        "definition": "Only classify if the visible bar location and relevant anatomy are independently identifiable."
+      },
+      "feedback": {
+        "meets_standard": "The visible placement matches the intended low-bar location.",
+        "does_not_meet_standard": "The visible position differs from the document’s preferred low-bar placement. Review it in the appropriate squat-style context.",
+        "cannot_assess": "The bar-to-scapula relationship is not clear in this clip; a different camera angle or human review is needed."
+      },
+      "limitations": "Shoulder keypoints alone do not locate the scapular spine. Different squat styles are not inherently unsafe. Do not classify a known non-low-bar variant as a failed low-bar rep."
+    },
+    {
+      "id": "SQ09",
+      "name": "Knees track in the direction of the feet",
+      "scope": "rep",
+      "source": {
+        "reference_pages": [
+          14,
+          21,
+          22,
+          32,
+          33,
+          35
+        ],
+        "combined_pdf_pages": [
+          17,
+          24,
+          25,
+          35,
+          36,
+          38
+        ],
+        "sections": [
+          "Generating hip drive",
+          "Figure 2-13",
+          "Adding the bar",
+          "Knee position: common errors"
+        ]
+      },
+      "standard": "The reference describes the knees moving outward in alignment with the foot direction.",
+      "side_view_assessability": "not_reliably_assessable",
+      "evaluation": {
+        "kind": "always_cannot_assess",
+        "requires": []
+      },
+      "evidence": {
+        "phase": "descent_and_bottom",
+        "needed_view": "front_or_oblique_view_with_both_feet_and_knees"
+      },
+      "feedback": {
+        "cannot_assess": "A front or suitable oblique view is needed to assess knee-to-foot alignment; the side projection hides lateral motion."
+      },
+      "limitations": "Do not diagnose knee valgus or alignment from left/right overlap or a side-view knee angle."
+    },
+    {
+      "id": "SQ10",
+      "name": "Stance width",
+      "scope": "rep",
+      "source": {
+        "reference_pages": [
+          14,
+          19,
+          20,
+          21,
+          32,
+          35
+        ],
+        "combined_pdf_pages": [
+          17,
+          22,
+          23,
+          24,
+          35,
+          38
+        ],
+        "sections": [
+          "Generating hip drive",
+          "Figure 2-12",
+          "Adding the bar",
+          "Stance: common errors"
+        ]
+      },
+      "standard": "The document proposes an approximately shoulder-width heel spacing for its teaching stance.",
+      "side_view_assessability": "not_reliably_assessable",
+      "evaluation": {
+        "kind": "always_cannot_assess",
+        "requires": []
+      },
+      "evidence": {
+        "phase": "standing_setup",
+        "needed_view": "front_view_with_both_heels_and_shoulders"
+      },
+      "feedback": {
+        "cannot_assess": "Use a view that shows both heels and shoulders if checking stance width."
+      },
+      "limitations": "Side projection hides true transverse separation; shoulder-width is approximate, not an exact numerical ratio."
+    },
+    {
+      "id": "SQ11",
+      "name": "Toe turnout",
+      "scope": "rep",
+      "source": {
+        "reference_pages": [
+          14,
+          19,
+          20,
+          21,
+          32,
+          35
+        ],
+        "combined_pdf_pages": [
+          17,
+          22,
+          23,
+          24,
+          35,
+          38
+        ],
+        "sections": [
+          "Generating hip drive",
+          "Figure 2-12",
+          "Adding the bar",
+          "Stance: common errors"
+        ]
+      },
+      "standard": "The suggested teaching stance places the toes outward by approximately 30 degrees.",
+      "side_view_assessability": "not_reliably_assessable",
+      "evaluation": {
+        "kind": "always_cannot_assess",
+        "requires": []
+      },
+      "evidence": {
+        "phase": "standing_setup",
+        "needed_view": "overhead_or_other_calibrated_view_of_both_feet"
+      },
+      "feedback": {
+        "cannot_assess": "The toe rotation angle needs a view showing both feet in the ground plane."
+      },
+      "limitations": "The source gives an approximate teaching cue, not an exact allowed range. A 2D side-view foot segment does not provide toe rotation in the floor plane."
+    },
+    {
+      "id": "SQ12",
+      "name": "Knee position relative to toes",
+      "scope": "rep",
+      "source": {
+        "reference_pages": [
+          14,
+          17,
+          22
+        ],
+        "combined_pdf_pages": [
+          17,
+          20,
+          25
+        ],
+        "sections": [
+          "Loaded Human Movement",
+          "Figure 2-13: unloaded bottom teaching position"
+        ]
+      },
+      "standard": "The reference illustration describes knees slightly ahead of the toes at the teaching bottom position and discusses different forward travel across squat styles.",
+      "side_view_assessability": "measurement_only",
+      "evaluation": {
+        "kind": "measurement_only",
+        "requires": [
+          "valid_side_view",
+          "reliable_pose",
+          "visible_heel_and_forefoot",
+          "level_or_rectified_floor"
+        ]
+      },
+      "evidence": {
+        "phase": "bottom",
+        "metrics": [
+          "knee_to_toe_horizontal_offset_px"
+        ],
+        "unit": "px",
+        "definition": "Report facing-aware horizontal displacement between the estimated near-side knee and visible toe endpoint."
+      },
+      "feedback": {
+        "cannot_assess": "The observed offset is descriptive. The document does not establish a universal acceptable distance beyond the toes."
+      },
+      "limitations": "Never enforce knees-behind-toes as a document rule; proportions and style affect the geometry."
+    },
+    {
+      "id": "SQ13",
+      "name": "Eye gaze and head position",
+      "scope": "rep",
+      "source": {
+        "reference_pages": [
+          22,
+          23,
+          24,
+          25,
+          26,
+          32,
+          35
+        ],
+        "combined_pdf_pages": [
+          25,
+          26,
+          27,
+          28,
+          29,
+          35,
+          38
+        ],
+        "sections": [
+          "Generating hip drive",
+          "Figures 2-15 and 2-16",
+          "Adding the bar",
+          "Eye gaze: common errors"
+        ]
+      },
+      "standard": "The low-bar teaching method uses a downward visual reference and avoids looking upward at the ceiling.",
+      "side_view_assessability": "not_reliably_assessable",
+      "evaluation": {
+        "kind": "always_cannot_assess",
+        "requires": []
+      },
+      "evidence": {
+        "phase": "entire_rep",
+        "observations": [
+          "optional_head_orientation_proxy"
+        ],
+        "needed_view": "face_and_gaze_visible_with_sufficient_detail"
+      },
+      "feedback": {
+        "cannot_assess": "Head orientation may be visible, but the actual direction and distance of eye gaze cannot be confirmed from the pose skeleton."
+      },
+      "limitations": "Do not equate a nose or ear landmark with eye gaze or diagnose neck position."
+    },
+    {
+      "id": "SQ14",
+      "name": "Lumbar and thoracic rigidity",
+      "scope": "rep",
+      "source": {
+        "reference_pages": [
+          4,
+          11,
+          29,
+          30,
+          32
+        ],
+        "combined_pdf_pages": [
+          7,
+          14,
+          32,
+          33,
+          35
+        ],
+        "sections": [
+          "The Squat: trunk stabilization",
+          "Loaded Human Movement",
+          "Adding the bar",
+          "Figure 2-22"
+        ]
+      },
+      "standard": "The reference describes a stable trunk with maintained lumbar and thoracic extension during the lift.",
+      "side_view_assessability": "not_reliably_assessable",
+      "evaluation": {
+        "kind": "always_cannot_assess",
+        "requires": []
+      },
+      "evidence": {
+        "phase": "entire_rep",
+        "needed_view": "appropriate_spinal_detail_and_qualified_review"
+      },
+      "feedback": {
+        "cannot_assess": "The shoulder-to-hip measurement describes overall torso inclination only; detailed spinal posture needs additional evidence."
+      },
+      "limitations": "No claim about spinal curvature, muscle tension, safety, injury risk or individual fitness suitability from generic shoulder/hip landmarks."
+    },
+    {
+      "id": "SQ15",
+      "name": "Turnaround from descent to ascent",
+      "scope": "rep",
+      "source": {
+        "reference_pages": [
+          3,
+          16,
+          32
+        ],
+        "combined_pdf_pages": [
+          6,
+          19,
+          35
+        ],
+        "sections": [
+          "Stretch-shortening cycle",
+          "Figure 2-9 discussion",
+          "Adding the bar: teaching reps"
+        ]
+      },
+      "standard": "The source teaching sequence transitions directly from descent to ascent and describes a rebound at the bottom.",
+      "side_view_assessability": "measurement_only",
+      "evaluation": {
+        "kind": "measurement_only",
+        "requires": [
+          "valid_side_view",
+          "reliable_bottom_frame",
+          "reliable_descent_and_ascent",
+          "known_video_timing"
+        ]
+      },
+      "evidence": {
+        "phase": "turnaround",
+        "metrics": [
+          "observed_bottom_dwell_s"
+        ],
+        "unit": "s",
+        "definition": "Describe visible timing only if the rep and timestamps are reliable; disclose the engineering definition of the bottom region."
+      },
+      "feedback": {
+        "cannot_assess": "Report any visible pause or smooth turnaround as an observation; no numeric dwell threshold is specified and a paused variant can be intentional."
+      },
+      "limitations": "No inference about stretch reflex, stored energy or muscular performance from video timing."
+    },
+    {
+      "id": "SQ16",
+      "name": "Grip and wrist setup",
+      "scope": "set",
+      "source": {
+        "reference_pages": [
+          27,
+          28,
+          29
+        ],
+        "combined_pdf_pages": [
+          30,
+          31,
+          32
+        ],
+        "sections": [
+          "Adding the bar",
+          "Figures 2-17 and 2-18"
+        ]
+      },
+      "standard": "The reference uses an even grip adjusted to shoulder flexibility, with straight wrists and the bar supported by the back.",
+      "side_view_assessability": "not_reliably_assessable",
+      "evaluation": {
+        "kind": "always_cannot_assess",
+        "requires": []
+      },
+      "evidence": {
+        "phase": "setup",
+        "needed_view": "close_view_of_both_hands_wrists_and_bar"
+      },
+      "feedback": {
+        "cannot_assess": "Grip symmetry, thumb position and wrist alignment need clear views of both hands and the bar."
+      },
+      "limitations": "Cannot infer flexibility, muscle support or pressure on the wrists. Report as set-level setup, not a per-rep failure."
+    },
+    {
+      "id": "SQ17",
+      "name": "Rack height and unrack/rerack procedure",
+      "scope": "set",
+      "source": {
+        "reference_pages": [
+          26,
+          27,
+          30,
+          31,
+          32,
+          33,
+          35
+        ],
+        "combined_pdf_pages": [
+          29,
+          30,
+          33,
+          34,
+          35,
+          36,
+          38
+        ],
+        "sections": [
+          "Adding the bar",
+          "Figures 2-20 and 2-21",
+          "Rack height: common errors"
+        ]
+      },
+      "standard": "The document specifies a rack around mid-sternum height and describes receiving the bar with both feet under it, stepping back to unrack and returning forward to rerack.",
+      "side_view_assessability": "not_reliably_assessable",
+      "evaluation": {
+        "kind": "always_cannot_assess",
+        "requires": []
+      },
+      "evidence": {
+        "phase": "before_first_rep_and_after_last_rep",
+        "needed_view": "full_unrack_and_rerack_sequence_with_rack_and_both_feet"
+      },
+      "feedback": {
+        "cannot_assess": "A rep-only side recording may omit the setup and return to the rack. This prototype does not assess rack procedure."
+      },
+      "limitations": "Set-level criterion; do not assume the procedure occurred when it is off-screen."
+    },
+    {
+      "id": "SQ18",
+      "name": "Bracing and muscle activation",
+      "scope": "rep",
+      "source": {
+        "reference_pages": [
+          1,
+          3,
+          4,
+          16,
+          18,
+          23,
+          32
+        ],
+        "combined_pdf_pages": [
+          4,
+          6,
+          7,
+          19,
+          21,
+          26,
+          35
+        ],
+        "sections": [
+          "The Squat",
+          "Stretch-shortening cycle",
+          "Generating hip drive",
+          "Adding the bar"
+        ]
+      },
+      "standard": "The reference describes coordinated hip extension, trunk stabilization and breath holding during its teaching sequence.",
+      "side_view_assessability": "not_reliably_assessable",
+      "evaluation": {
+        "kind": "always_cannot_assess",
+        "requires": []
+      },
+      "evidence": {
+        "phase": "entire_rep",
+        "needed_evidence": "measurements_or_review_beyond_ordinary_side_video"
+      },
+      "feedback": {
+        "cannot_assess": "Internal muscle activation, bracing pressure, breathing and joint forces cannot be verified from the video alone."
+      },
+      "limitations": "Do not claim muscle recruitment, ligament loading, breath holding, injury prevention, or medical safety from pose geometry."
+    }
+  ]
+}

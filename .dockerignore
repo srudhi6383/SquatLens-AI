@@ -1,0 +1,16 @@
+.git
+**/.git
+**/.venv*
+**/node_modules
+**/__pycache__
+**/*.pyc
+**/.env
+**/.env.*
+**/dist
+server/uploads
+server/outputs
+server/models
+client/public/wasm
+client/public/models
+evidence
+*.zip

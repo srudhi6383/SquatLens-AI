@@ -1,0 +1,5616 @@
+{
+  "skill_id": "squatlens.reference.low_bar_squat",
+  "skill_version": "1.0.0",
+  "method": "AI pose perception + image bar tracking + deterministic document skill",
+  "summary": {
+    "rep_candidate_count": 2,
+    "finding_count": 34,
+    "meets_standard": 0,
+    "does_not_meet_standard": 0,
+    "cannot_assess": 34,
+    "manual_review_count": 0,
+    "note": "Unknown findings are not failures. Candidate reps, poses and bar matches are estimates; no safety score."
+  },
+  "video_metadata": {
+    "width": 270,
+    "height": 480,
+    "fps": 30,
+    "total_frames": 236,
+    "duration_s": 7.8667,
+    "timing_note": "Frame timestamps use reported FPS; browser pose timestamps are requested seek times. Matching metadata does not prove identity."
+  },
+  "movement": {
+    "status": "movement_candidates_generated",
+    "selected_side": "left",
+    "side_core_coverage": {
+      "left": 114,
+      "right": 31
+    },
+    "total_samples": 119,
+    "raw_single_pose_samples": 114,
+    "missing_or_unusable_core_samples": 5,
+    "angle_jump_sample_indexes": [
+      23,
+      26,
+      29,
+      30,
+      35,
+      38,
+      40,
+      83,
+      104
+    ],
+    "rep_candidate_count": 2,
+    "repetitions": [
+      {
+        "rep_id": 1,
+        "status": "estimated_candidate",
+        "start_sample": 7,
+        "start_timestamp_s": 0.4667,
+        "bottom_sample": 32,
+        "bottom_timestamp_s": 2.1333,
+        "end_sample": 52,
+        "end_timestamp_s": 3.4667,
+        "duration_s": 3,
+        "bottom_knee_angle_deg": 103.44,
+        "min_smoothed_knee_angle_deg": 96.99,
+        "bottom_hip_angle_proxy_deg": 112.53,
+        "bottom_torso_to_image_horizontal_deg": 72.16,
+        "bottom_hip_knee_center_delta_px": -25.54,
+        "bottom_hip_ankle_delta_smoothed_px": -63.49,
+        "valid_sample_count": 45,
+        "total_sample_count": 46,
+        "missing_or_unusable_samples": [
+          21
+        ],
+        "angle_jump_samples": [
+          23,
+          26,
+          29,
+          30,
+          35,
+          38,
+          40
+        ],
+        "review_required": true,
+        "uncertainty": "Candidate cycle and bottom from smoothed 2D pose proxies; visual confirmation required. Gaps are not filled; short gaps may span a candidate. Shoulder occlusion, subject identity, camera tilt, foot movement and true anatomical depth are not verified."
+      },
+      {
+        "rep_id": 2,
+        "status": "estimated_candidate",
+        "start_sample": 68,
+        "start_timestamp_s": 4.5333,
+        "bottom_sample": 92,
+        "bottom_timestamp_s": 6.1333,
+        "end_sample": 113,
+        "end_timestamp_s": 7.5333,
+        "duration_s": 3,
+        "bottom_knee_angle_deg": 126.72,
+        "min_smoothed_knee_angle_deg": 95.21,
+        "bottom_hip_angle_proxy_deg": 124.18,
+        "bottom_torso_to_image_horizontal_deg": 68.57,
+        "bottom_hip_knee_center_delta_px": -25.74,
+        "bottom_hip_ankle_delta_smoothed_px": -67.08,
+        "valid_sample_count": 42,
+        "total_sample_count": 46,
+        "missing_or_unusable_samples": [
+          85,
+          101,
+          102,
+          103
+        ],
+        "angle_jump_samples": [
+          83,
+          104
+        ],
+        "review_required": true,
+        "uncertainty": "Candidate cycle and bottom from smoothed 2D pose proxies; visual confirmation required. Gaps are not filled; short gaps may span a candidate. Shoulder occlusion, subject identity, camera tilt, foot movement and true anatomical depth are not verified."
+      }
+    ],
+    "incomplete_candidates": [],
+    "sample_rate": 15,
+    "timestamp_source": "requested_browser_seek_time",
+    "engineering_settings": {
+      "standing_angle_deg": 160,
+      "descent_angle_deg": 150,
+      "minimum_flexion_gate_deg": 135,
+      "stable_samples": 3,
+      "maximum_short_gap_samples": 3,
+      "minimum_cycle_seconds": 0.5,
+      "median_window_samples": 5,
+      "angle_jump_flag_deg": 25,
+      "note": "Segmentation heuristics only; not reference standards or validated uncertainty thresholds."
+    },
+    "measurement_limits": [
+      "Image coordinates are aspect-corrected, not calibrated 3D or physical distances.",
+      "A shoulder–hip line is not spinal curvature or a verified angle to the floor.",
+      "Hip-center/knee-center displacement is not hip crease vs patella-top depth.",
+      "A pose visibility score is not anatomical accuracy; selected side is only a coverage proxy.",
+      "Browser sample timestamps are requested seek times; no exact decoded frame identity.",
+      "No barbell tracking or document-based technique verdict is performed here."
+    ],
+    "samples": [
+      {
+        "sample_index": 0,
+        "timestamp_s": 0,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 176.74616591611775,
+        "hip_angle_proxy_deg": 177.9362932089771,
+        "torso_to_image_horizontal_deg": 84.06999398369061,
+        "hip_knee_center_delta_px": -60.23242950439453,
+        "hip_ankle_vertical_delta_px": -127.62725830078125,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 177.31817144354767,
+        "hip_ankle_delta_smoothed_px": -129.5144748687744,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 1,
+        "timestamp_s": 0.06666666666666667,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 177.31817144354767,
+        "hip_angle_proxy_deg": 174.79955749137088,
+        "torso_to_image_horizontal_deg": 82.52549673782747,
+        "hip_knee_center_delta_px": -64.23368453979492,
+        "hip_ankle_vertical_delta_px": -130.51960945129395,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 177.95479970634398,
+        "hip_ankle_delta_smoothed_px": -129.11786556243896,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 2,
+        "timestamp_s": 0.13333333333333333,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 179.25710339815393,
+        "hip_angle_proxy_deg": 169.98861140878847,
+        "torso_to_image_horizontal_deg": 80.33054971847689,
+        "hip_knee_center_delta_px": -65.07390975952148,
+        "hip_ankle_vertical_delta_px": -129.5144748687744,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 178.00697559313326,
+        "hip_ankle_delta_smoothed_px": -129.5144748687744,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 3,
+        "timestamp_s": 0.2,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 178.5914279691403,
+        "hip_angle_proxy_deg": 170.0576280035234,
+        "torso_to_image_horizontal_deg": 80.91919281886678,
+        "hip_knee_center_delta_px": -65.85934638977051,
+        "hip_ankle_vertical_delta_px": -128.72125625610352,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 178.00697559313326,
+        "hip_ankle_delta_smoothed_px": -129.5144748687744,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 4,
+        "timestamp_s": 0.26666666666666666,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 178.00697559313326,
+        "hip_angle_proxy_deg": 170.28404988295767,
+        "torso_to_image_horizontal_deg": 79.23849555029496,
+        "hip_knee_center_delta_px": -66.32394790649414,
+        "hip_ankle_vertical_delta_px": -130.56275367736816,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 178.00697559313326,
+        "hip_ankle_delta_smoothed_px": -128.72125625610352,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 5,
+        "timestamp_s": 0.3333333333333333,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 175.3684097272432,
+        "hip_angle_proxy_deg": 163.1258872538733,
+        "torso_to_image_horizontal_deg": 78.00081965284804,
+        "hip_knee_center_delta_px": -63.58162879943848,
+        "hip_ankle_vertical_delta_px": -125.48944473266602,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 175.3684097272432,
+        "hip_ankle_delta_smoothed_px": -125.48944473266602,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 6,
+        "timestamp_s": 0.4,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 171.59254378647373,
+        "hip_angle_proxy_deg": 159.9464381682739,
+        "torso_to_image_horizontal_deg": 77.07193597903452,
+        "hip_knee_center_delta_px": -63.904008865356445,
+        "hip_ankle_vertical_delta_px": -124.73771095275879,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 171.59254378647373,
+        "hip_ankle_delta_smoothed_px": -124.73771095275879,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 7,
+        "timestamp_s": 0.4666666666666667,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 167.76116723647993,
+        "hip_angle_proxy_deg": 159.63406767837176,
+        "torso_to_image_horizontal_deg": 78.08240629240314,
+        "hip_knee_center_delta_px": -60.766639709472656,
+        "hip_ankle_vertical_delta_px": -122.43341445922852,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 167.76116723647993,
+        "hip_ankle_delta_smoothed_px": -123.07485580444336,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 8,
+        "timestamp_s": 0.5333333333333333,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 155.53420566032722,
+        "hip_angle_proxy_deg": 148.77503626779216,
+        "torso_to_image_horizontal_deg": 75.81308047569007,
+        "hip_knee_center_delta_px": -58.421058654785156,
+        "hip_ankle_vertical_delta_px": -123.07485580444336,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 155.53420566032722,
+        "hip_ankle_delta_smoothed_px": -123.07485580444336,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 9,
+        "timestamp_s": 0.6,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 149.81961211158705,
+        "hip_angle_proxy_deg": 143.55852775441937,
+        "torso_to_image_horizontal_deg": 74.90309866441618,
+        "hip_knee_center_delta_px": -53.40608596801758,
+        "hip_ankle_vertical_delta_px": -115.54627418518066,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 149.81961211158705,
+        "hip_ankle_delta_smoothed_px": -122.43341445922852,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 10,
+        "timestamp_s": 0.6666666666666666,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 147.06589073042645,
+        "hip_angle_proxy_deg": 138.72957584170723,
+        "torso_to_image_horizontal_deg": 72.87947948593148,
+        "hip_knee_center_delta_px": -57.470855712890625,
+        "hip_ankle_vertical_delta_px": -123.53044509887695,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 147.06589073042645,
+        "hip_ankle_delta_smoothed_px": -116.50042533874512,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 11,
+        "timestamp_s": 0.7333333333333333,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 130.60764453857308,
+        "hip_angle_proxy_deg": 124.62994856136358,
+        "torso_to_image_horizontal_deg": 69.82589096573108,
+        "hip_knee_center_delta_px": -51.452064514160156,
+        "hip_ankle_vertical_delta_px": -116.50042533874512,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 130.60764453857308,
+        "hip_ankle_delta_smoothed_px": -115.54627418518066,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 12,
+        "timestamp_s": 0.8,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 122.79867393518278,
+        "hip_angle_proxy_deg": 121.8053746904168,
+        "torso_to_image_horizontal_deg": 71.21664469405019,
+        "hip_knee_center_delta_px": -47.248992919921875,
+        "hip_ankle_vertical_delta_px": -111.98378562927246,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 122.79867393518278,
+        "hip_ankle_delta_smoothed_px": -111.98378562927246,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 13,
+        "timestamp_s": 0.8666666666666667,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 119.24781750030652,
+        "hip_angle_proxy_deg": 122.4383242877796,
+        "torso_to_image_horizontal_deg": 72.86316732809107,
+        "hip_knee_center_delta_px": -48.37972640991211,
+        "hip_ankle_vertical_delta_px": -111.40451431274414,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 119.24781750030652,
+        "hip_ankle_delta_smoothed_px": -111.40451431274414,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 14,
+        "timestamp_s": 0.9333333333333333,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 112.5499557591545,
+        "hip_angle_proxy_deg": 111.48345696004357,
+        "torso_to_image_horizontal_deg": 70.43598202559578,
+        "hip_knee_center_delta_px": -39.64362144470215,
+        "hip_ankle_vertical_delta_px": -105.62931060791016,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 112.5499557591545,
+        "hip_ankle_delta_smoothed_px": -105.62931060791016,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 15,
+        "timestamp_s": 1,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 106.93306198361678,
+        "hip_angle_proxy_deg": 105.70008835237117,
+        "torso_to_image_horizontal_deg": 68.34979974999527,
+        "hip_knee_center_delta_px": -36.658172607421875,
+        "hip_ankle_vertical_delta_px": -97.39874839782715,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 106.93306198361678,
+        "hip_ankle_delta_smoothed_px": -97.39874839782715,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 16,
+        "timestamp_s": 1.0666666666666667,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 105.71874451300359,
+        "hip_angle_proxy_deg": 107.19429087448357,
+        "torso_to_image_horizontal_deg": 68.94304070764032,
+        "hip_knee_center_delta_px": -37.81622886657715,
+        "hip_ankle_vertical_delta_px": -94.76045608520508,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 106.93306198361678,
+        "hip_ankle_delta_smoothed_px": -97.39874839782715,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 17,
+        "timestamp_s": 1.1333333333333333,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 96.4799547170416,
+        "hip_angle_proxy_deg": 105.6720518778769,
+        "torso_to_image_horizontal_deg": 72.16605231474706,
+        "hip_knee_center_delta_px": -32.40989685058594,
+        "hip_ankle_vertical_delta_px": -88.17014694213867,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 105.71874451300359,
+        "hip_ankle_delta_smoothed_px": -94.76045608520508,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 18,
+        "timestamp_s": 1.2,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 107.50028396467299,
+        "hip_angle_proxy_deg": 118.46248345279865,
+        "torso_to_image_horizontal_deg": 72.64400617113941,
+        "hip_knee_center_delta_px": -50.91379165649414,
+        "hip_ankle_vertical_delta_px": -104.61896896362305,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 105.71874451300359,
+        "hip_ankle_delta_smoothed_px": -90.30381202697754,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 19,
+        "timestamp_s": 1.2666666666666666,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 102.35541771535185,
+        "hip_angle_proxy_deg": 112.18087175227339,
+        "torso_to_image_horizontal_deg": 72.56019562126404,
+        "hip_knee_center_delta_px": -39.75377082824707,
+        "hip_ankle_vertical_delta_px": -90.30381202697754,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 104.04112698589594,
+        "hip_ankle_delta_smoothed_px": -89.2369794845581,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 20,
+        "timestamp_s": 1.3333333333333333,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 105.72683625644004,
+        "hip_angle_proxy_deg": 115.80468185232075,
+        "torso_to_image_horizontal_deg": 69.72361732709948,
+        "hip_knee_center_delta_px": -40.17986297607422,
+        "hip_ankle_vertical_delta_px": -85.17494201660156,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 104.04112698589594,
+        "hip_ankle_delta_smoothed_px": -87.73937702178955,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 21,
+        "timestamp_s": 1.4,
+        "pose_status": "no_pose",
+        "knee_angle_deg": null,
+        "hip_angle_proxy_deg": null,
+        "torso_to_image_horizontal_deg": null,
+        "hip_knee_center_delta_px": null,
+        "hip_ankle_vertical_delta_px": null,
+        "observation_type": "unavailable",
+        "knee_angle_smoothed_deg": null,
+        "hip_ankle_delta_smoothed_px": null,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 22,
+        "timestamp_s": 1.4666666666666666,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 92.5169067108689,
+        "hip_angle_proxy_deg": 108.1495332703595,
+        "torso_to_image_horizontal_deg": 71.72857429148759,
+        "hip_knee_center_delta_px": -33.63049507141113,
+        "hip_ankle_vertical_delta_px": -73.66198539733887,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 115.42500439735268,
+        "hip_ankle_delta_smoothed_px": -82.12032794952393,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 23,
+        "timestamp_s": 1.5333333333333334,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 160.36161766544595,
+        "hip_angle_proxy_deg": 152.2232380591635,
+        "torso_to_image_horizontal_deg": 74.11365547726477,
+        "hip_knee_center_delta_px": -44.89025115966797,
+        "hip_ankle_vertical_delta_px": -79.06571388244629,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 129.6656041192003,
+        "hip_ankle_delta_smoothed_px": -82.88829803466797,
+        "angle_jump_flag": true
+      },
+      {
+        "sample_index": 24,
+        "timestamp_s": 1.6,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 125.12317253826532,
+        "hip_angle_proxy_deg": 129.37531187972365,
+        "torso_to_image_horizontal_deg": 69.13074526390088,
+        "hip_knee_center_delta_px": -46.98901176452637,
+        "hip_ankle_vertical_delta_px": -86.71088218688965,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 125.12317253826532,
+        "hip_ankle_delta_smoothed_px": -79.06571388244629,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 25,
+        "timestamp_s": 1.6666666666666667,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 134.2080357001353,
+        "hip_angle_proxy_deg": 129.39676904438065,
+        "torso_to_image_horizontal_deg": 69.85337325005422,
+        "hip_knee_center_delta_px": -47.172746658325195,
+        "hip_ankle_vertical_delta_px": -89.0518569946289,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 134.2080357001353,
+        "hip_ankle_delta_smoothed_px": -79.06571388244629,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 26,
+        "timestamp_s": 1.7333333333333334,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 95.2553783217092,
+        "hip_angle_proxy_deg": 105.10900484391067,
+        "torso_to_image_horizontal_deg": 64.31741125298224,
+        "hip_knee_center_delta_px": -37.41514205932617,
+        "hip_ankle_vertical_delta_px": -76.32697105407715,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 134.2080357001353,
+        "hip_ankle_delta_smoothed_px": -76.32697105407715,
+        "angle_jump_flag": true
+      },
+      {
+        "sample_index": 27,
+        "timestamp_s": 1.8,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 140.8406436379465,
+        "hip_angle_proxy_deg": 132.43731996709252,
+        "torso_to_image_horizontal_deg": 66.72500813691397,
+        "hip_knee_center_delta_px": -37.19487190246582,
+        "hip_ankle_vertical_delta_px": -71.8450927734375,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 134.2080357001353,
+        "hip_ankle_delta_smoothed_px": -71.8450927734375,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 28,
+        "timestamp_s": 1.8666666666666667,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 141.7051366047574,
+        "hip_angle_proxy_deg": 139.4860423217552,
+        "torso_to_image_horizontal_deg": 72.71709745142054,
+        "hip_knee_center_delta_px": -34.15400505065918,
+        "hip_ankle_vertical_delta_px": -69.34910774230957,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 137.45416685137064,
+        "hip_ankle_delta_smoothed_px": -70.47629356384277,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 29,
+        "timestamp_s": 1.9333333333333333,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 108.16616778216937,
+        "hip_angle_proxy_deg": 116.23559861371739,
+        "torso_to_image_horizontal_deg": 57.75449400432486,
+        "hip_knee_center_delta_px": -39.70447540283203,
+        "hip_ankle_vertical_delta_px": -70.47629356384277,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 137.45416685137064,
+        "hip_ankle_delta_smoothed_px": -69.34910774230957,
+        "angle_jump_flag": true
+      },
+      {
+        "sample_index": 30,
+        "timestamp_s": 2,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 137.45416685137064,
+        "hip_angle_proxy_deg": 131.09283435842545,
+        "torso_to_image_horizontal_deg": 67.32242842083913,
+        "hip_knee_center_delta_px": -32.72984504699707,
+        "hip_ankle_vertical_delta_px": -62.699947357177734,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 111.68396479465939,
+        "hip_ankle_delta_smoothed_px": -69.34910774230957,
+        "angle_jump_flag": true
+      },
+      {
+        "sample_index": 31,
+        "timestamp_s": 2.066666666666667,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 111.68396479465939,
+        "hip_angle_proxy_deg": 118.8569889437576,
+        "torso_to_image_horizontal_deg": 67.79858550003873,
+        "hip_knee_center_delta_px": -31.30711555480957,
+        "hip_ankle_vertical_delta_px": -68.62166404724121,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 108.16616778216937,
+        "hip_ankle_delta_smoothed_px": -68.62166404724121,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 32,
+        "timestamp_s": 2.1333333333333333,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 103.44183516350014,
+        "hip_angle_proxy_deg": 112.5339260222943,
+        "torso_to_image_horizontal_deg": 72.16243132262038,
+        "hip_knee_center_delta_px": -25.540494918823242,
+        "hip_ankle_vertical_delta_px": -71.87739372253418,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 103.44183516350014,
+        "hip_ankle_delta_smoothed_px": -63.48833084106445,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 33,
+        "timestamp_s": 2.2,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 93.28463926866159,
+        "hip_angle_proxy_deg": 105.46569419361774,
+        "torso_to_image_horizontal_deg": 70.54800059617014,
+        "hip_knee_center_delta_px": -21.8192195892334,
+        "hip_ankle_vertical_delta_px": -59.234933853149414,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 103.44183516350014,
+        "hip_ankle_delta_smoothed_px": -68.62166404724121,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 34,
+        "timestamp_s": 2.2666666666666666,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 101.43059365482942,
+        "hip_angle_proxy_deg": 111.24490300456489,
+        "torso_to_image_horizontal_deg": 73.76152099653925,
+        "hip_knee_center_delta_px": -22.061748504638672,
+        "hip_ankle_vertical_delta_px": -63.48833084106445,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 103.44183516350014,
+        "hip_ankle_delta_smoothed_px": -71.87739372253418,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 35,
+        "timestamp_s": 2.3333333333333335,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 128.4785844684816,
+        "hip_angle_proxy_deg": 126.79871875223823,
+        "torso_to_image_horizontal_deg": 68.51292944694208,
+        "hip_knee_center_delta_px": -37.543487548828125,
+        "hip_ankle_vertical_delta_px": -80.06638526916504,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 101.43059365482942,
+        "hip_ankle_delta_smoothed_px": -75.25154113769531,
+        "angle_jump_flag": true
+      },
+      {
+        "sample_index": 36,
+        "timestamp_s": 2.4,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 119.15392756636608,
+        "hip_angle_proxy_deg": 119.27567508118543,
+        "torso_to_image_horizontal_deg": 65.29140226386973,
+        "hip_knee_center_delta_px": -42.13854789733887,
+        "hip_ankle_vertical_delta_px": -83.94441604614258,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 101.43059365482942,
+        "hip_ankle_delta_smoothed_px": -75.25154113769531,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 37,
+        "timestamp_s": 2.466666666666667,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 90.24458200908782,
+        "hip_angle_proxy_deg": 102.49364878168716,
+        "torso_to_image_horizontal_deg": 65.01842976369032,
+        "hip_knee_center_delta_px": -35.09782791137695,
+        "hip_ankle_vertical_delta_px": -75.25154113769531,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 114.34827736779226,
+        "hip_ankle_delta_smoothed_px": -75.25154113769531,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 38,
+        "timestamp_s": 2.533333333333333,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 85.04419115622605,
+        "hip_angle_proxy_deg": 90.67218910505963,
+        "torso_to_image_horizontal_deg": 66.81439326267311,
+        "hip_knee_center_delta_px": -21.732301712036133,
+        "hip_ankle_vertical_delta_px": -67.58399963378906,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 114.34827736779226,
+        "hip_ankle_delta_smoothed_px": -70.72812080383301,
+        "angle_jump_flag": true
+      },
+      {
+        "sample_index": 39,
+        "timestamp_s": 2.6,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 114.34827736779226,
+        "hip_angle_proxy_deg": 120.32211793860965,
+        "torso_to_image_horizontal_deg": 70.0372031926173,
+        "hip_knee_center_delta_px": -34.37713623046875,
+        "hip_ankle_vertical_delta_px": -70.72812080383301,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 96.99156002738297,
+        "hip_ankle_delta_smoothed_px": -70.72812080383301,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 40,
+        "timestamp_s": 2.6666666666666665,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 140.85844917176237,
+        "hip_angle_proxy_deg": 136.60894107648133,
+        "torso_to_image_horizontal_deg": 72.22154155633658,
+        "hip_knee_center_delta_px": -39.16800498962402,
+        "hip_ankle_vertical_delta_px": -70.56758880615234,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 103.20438364531077,
+        "hip_ankle_delta_smoothed_px": -70.72812080383301,
+        "angle_jump_flag": true
+      },
+      {
+        "sample_index": 41,
+        "timestamp_s": 2.7333333333333334,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 96.99156002738297,
+        "hip_angle_proxy_deg": 107.85323018161975,
+        "torso_to_image_horizontal_deg": 72.11064770426421,
+        "hip_knee_center_delta_px": -35.6279182434082,
+        "hip_ankle_vertical_delta_px": -85.26640892028809,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 113.32692983534898,
+        "hip_ankle_delta_smoothed_px": -85.26640892028809,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 42,
+        "timestamp_s": 2.8,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 103.20438364531077,
+        "hip_angle_proxy_deg": 108.07700149016244,
+        "torso_to_image_horizontal_deg": 69.65223769790369,
+        "hip_knee_center_delta_px": -37.6871395111084,
+        "hip_ankle_vertical_delta_px": -91.26291275024414,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 110.19606159456698,
+        "hip_ankle_delta_smoothed_px": -91.26291275024414,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 43,
+        "timestamp_s": 2.8666666666666667,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 113.32692983534898,
+        "hip_angle_proxy_deg": 116.48472521857462,
+        "torso_to_image_horizontal_deg": 63.50507166173828,
+        "hip_knee_center_delta_px": -52.27455139160156,
+        "hip_ankle_vertical_delta_px": -100.79203605651855,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 110.19606159456698,
+        "hip_ankle_delta_smoothed_px": -95.63109397888184,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 44,
+        "timestamp_s": 2.933333333333333,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 110.19606159456698,
+        "hip_angle_proxy_deg": 110.507705975368,
+        "torso_to_image_horizontal_deg": 70.6811712808669,
+        "hip_knee_center_delta_px": -36.690359115600586,
+        "hip_ankle_vertical_delta_px": -95.63109397888184,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 110.60018257703337,
+        "hip_ankle_delta_smoothed_px": -100.79203605651855,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 45,
+        "timestamp_s": 3,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 112.04637399557154,
+        "hip_angle_proxy_deg": 115.87704366052643,
+        "torso_to_image_horizontal_deg": 70.3624054578601,
+        "hip_knee_center_delta_px": -43.70647430419922,
+        "hip_ankle_vertical_delta_px": -104.41143035888672,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 112.04637399557154,
+        "hip_ankle_delta_smoothed_px": -104.41143035888672,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 46,
+        "timestamp_s": 3.066666666666667,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 110.60018257703337,
+        "hip_angle_proxy_deg": 116.94153114620984,
+        "torso_to_image_horizontal_deg": 71.71556745791865,
+        "hip_knee_center_delta_px": -44.995737075805664,
+        "hip_ankle_vertical_delta_px": -105.2384090423584,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 112.04637399557154,
+        "hip_ankle_delta_smoothed_px": -105.2384090423584,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 47,
+        "timestamp_s": 3.1333333333333333,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 127.05219466651864,
+        "hip_angle_proxy_deg": 129.53113133408334,
+        "torso_to_image_horizontal_deg": 74.16930517206202,
+        "hip_knee_center_delta_px": -46.96901321411133,
+        "hip_ankle_vertical_delta_px": -107.99291610717773,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 127.05219466651864,
+        "hip_ankle_delta_smoothed_px": -107.99291610717773,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 48,
+        "timestamp_s": 3.2,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 128.63429867908636,
+        "hip_angle_proxy_deg": 133.9570677396353,
+        "torso_to_image_horizontal_deg": 75.48393477296923,
+        "hip_knee_center_delta_px": -53.70832443237305,
+        "hip_ankle_vertical_delta_px": -115.11028289794922,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 128.63429867908636,
+        "hip_ankle_delta_smoothed_px": -115.11028289794922,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 49,
+        "timestamp_s": 3.2666666666666666,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 136.99510145101155,
+        "hip_angle_proxy_deg": 138.90066500060752,
+        "torso_to_image_horizontal_deg": 75.07721312452328,
+        "hip_knee_center_delta_px": -53.700199127197266,
+        "hip_ankle_vertical_delta_px": -115.90736389160156,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 136.99510145101155,
+        "hip_ankle_delta_smoothed_px": -115.90736389160156,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 50,
+        "timestamp_s": 3.3333333333333335,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 144.92099313666338,
+        "hip_angle_proxy_deg": 147.2059257073982,
+        "torso_to_image_horizontal_deg": 77.0925888661125,
+        "hip_knee_center_delta_px": -57.91359901428223,
+        "hip_ankle_vertical_delta_px": -118.22161674499512,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 144.92099313666338,
+        "hip_ankle_delta_smoothed_px": -118.22161674499512,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 51,
+        "timestamp_s": 3.4,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 158.71606310915774,
+        "hip_angle_proxy_deg": 155.74058299143496,
+        "torso_to_image_horizontal_deg": 77.96409671693019,
+        "hip_knee_center_delta_px": -59.41088676452637,
+        "hip_ankle_vertical_delta_px": -123.03168296813965,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 158.71606310915774,
+        "hip_ankle_delta_smoothed_px": -123.03168296813965,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 52,
+        "timestamp_s": 3.466666666666667,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 167.08577023324554,
+        "hip_angle_proxy_deg": 163.91027097944968,
+        "torso_to_image_horizontal_deg": 80.58052588039271,
+        "hip_knee_center_delta_px": -64.4205093383789,
+        "hip_ankle_vertical_delta_px": -129.00701522827148,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 167.08577023324554,
+        "hip_ankle_delta_smoothed_px": -129.00701522827148,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 53,
+        "timestamp_s": 3.533333333333333,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 176.80361578134713,
+        "hip_angle_proxy_deg": 173.19421310752867,
+        "torso_to_image_horizontal_deg": 82.57324660308932,
+        "hip_knee_center_delta_px": -65.51287651062012,
+        "hip_ankle_vertical_delta_px": -131.22296333312988,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 176.80361578134713,
+        "hip_ankle_delta_smoothed_px": -129.00701522827148,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 54,
+        "timestamp_s": 3.6,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 177.85187214297005,
+        "hip_angle_proxy_deg": 174.97739177504022,
+        "torso_to_image_horizontal_deg": 84.9906857660113,
+        "hip_knee_center_delta_px": -66.30846977233887,
+        "hip_ankle_vertical_delta_px": -129.18880462646484,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 177.85187214297005,
+        "hip_ankle_delta_smoothed_px": -129.00701522827148,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 55,
+        "timestamp_s": 3.6666666666666665,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 179.54481928956503,
+        "hip_angle_proxy_deg": 176.1358964618894,
+        "torso_to_image_horizontal_deg": 84.82443401110065,
+        "hip_knee_center_delta_px": -60.37711143493652,
+        "hip_ankle_vertical_delta_px": -123.35801124572754,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 179.2715950521919,
+        "hip_ankle_delta_smoothed_px": -128.84739875793457,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 56,
+        "timestamp_s": 3.7333333333333334,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 179.56408763912862,
+        "hip_angle_proxy_deg": 177.93087878078515,
+        "torso_to_image_horizontal_deg": 85.8590571811927,
+        "hip_knee_center_delta_px": -58.996639251708984,
+        "hip_ankle_vertical_delta_px": -124.9519157409668,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 179.2715950521919,
+        "hip_ankle_delta_smoothed_px": -125.85883140563965,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 57,
+        "timestamp_s": 3.8,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 179.2715950521919,
+        "hip_angle_proxy_deg": 175.44919450693826,
+        "torso_to_image_horizontal_deg": 85.20037843630242,
+        "hip_knee_center_delta_px": -58.418684005737305,
+        "hip_ankle_vertical_delta_px": -128.84739875793457,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 179.2715950521919,
+        "hip_ankle_delta_smoothed_px": -125.71629524230957,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 58,
+        "timestamp_s": 3.8666666666666667,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 178.06169633435476,
+        "hip_angle_proxy_deg": 175.79703903298514,
+        "torso_to_image_horizontal_deg": 83.15882791286248,
+        "hip_knee_center_delta_px": -61.816720962524414,
+        "hip_ankle_vertical_delta_px": -125.85883140563965,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 178.76043631685087,
+        "hip_ankle_delta_smoothed_px": -125.85883140563965,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 59,
+        "timestamp_s": 3.933333333333333,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 178.15377505982687,
+        "hip_angle_proxy_deg": 176.93220020743485,
+        "torso_to_image_horizontal_deg": 84.38562581768022,
+        "hip_knee_center_delta_px": -62.387351989746094,
+        "hip_ankle_vertical_delta_px": -125.71629524230957,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 178.74177257705173,
+        "hip_ankle_delta_smoothed_px": -126.05338096618652,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 60,
+        "timestamp_s": 4,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 178.76043631685087,
+        "hip_angle_proxy_deg": 176.0986050119239,
+        "torso_to_image_horizontal_deg": 84.10271727536751,
+        "hip_knee_center_delta_px": -59.88032341003418,
+        "hip_ankle_vertical_delta_px": -126.05338096618652,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 178.74177257705173,
+        "hip_ankle_delta_smoothed_px": -125.85883140563965,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 61,
+        "timestamp_s": 4.066666666666666,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 178.74177257705173,
+        "hip_angle_proxy_deg": 176.51739627396913,
+        "torso_to_image_horizontal_deg": 84.84185404079089,
+        "hip_knee_center_delta_px": -62.00883865356445,
+        "hip_ankle_vertical_delta_px": -127.50741004943848,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 178.74177257705173,
+        "hip_ankle_delta_smoothed_px": -125.71629524230957,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 62,
+        "timestamp_s": 4.133333333333334,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 179.95691018857383,
+        "hip_angle_proxy_deg": 176.08316055074735,
+        "torso_to_image_horizontal_deg": 84.02079416485911,
+        "hip_knee_center_delta_px": -59.6195125579834,
+        "hip_ankle_vertical_delta_px": -124.92619514465332,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 178.76043631685087,
+        "hip_ankle_delta_smoothed_px": -126.05338096618652,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 63,
+        "timestamp_s": 4.2,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 176.55548452933073,
+        "hip_angle_proxy_deg": 178.85749036634957,
+        "torso_to_image_horizontal_deg": 85.33568932570205,
+        "hip_knee_center_delta_px": -62.319746017456055,
+        "hip_ankle_vertical_delta_px": -124.28807258605957,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 179.04829542186732,
+        "hip_ankle_delta_smoothed_px": -126.52647972106934,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 64,
+        "timestamp_s": 4.266666666666667,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 179.04829542186732,
+        "hip_angle_proxy_deg": 173.80730580551037,
+        "torso_to_image_horizontal_deg": 83.48296904898133,
+        "hip_knee_center_delta_px": -62.18902587890625,
+        "hip_ankle_vertical_delta_px": -126.52647972106934,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 179.8728246460421,
+        "hip_ankle_delta_smoothed_px": -126.52647972106934,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 65,
+        "timestamp_s": 4.333333333333333,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 179.90071287412536,
+        "hip_angle_proxy_deg": 174.3252691755791,
+        "torso_to_image_horizontal_deg": 82.6591654784395,
+        "hip_knee_center_delta_px": -65.35686492919922,
+        "hip_ankle_vertical_delta_px": -130.91500282287598,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 179.04829542186732,
+        "hip_ankle_delta_smoothed_px": -129.93229866027832,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 66,
+        "timestamp_s": 4.4,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 179.8728246460421,
+        "hip_angle_proxy_deg": 169.00452103200521,
+        "torso_to_image_horizontal_deg": 79.91377324887765,
+        "hip_knee_center_delta_px": -69.25134658813477,
+        "hip_ankle_vertical_delta_px": -130.22589683532715,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 179.04829542186732,
+        "hip_ankle_delta_smoothed_px": -129.93229866027832,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 67,
+        "timestamp_s": 4.466666666666667,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 175.11245337773403,
+        "hip_angle_proxy_deg": 162.74901798884284,
+        "torso_to_image_horizontal_deg": 76.66551466341684,
+        "hip_knee_center_delta_px": -67.53567695617676,
+        "hip_ankle_vertical_delta_px": -129.93229866027832,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 175.11245337773403,
+        "hip_ankle_delta_smoothed_px": -129.93229866027832,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 68,
+        "timestamp_s": 4.533333333333333,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 160.54039364893518,
+        "hip_angle_proxy_deg": 155.13801391709322,
+        "torso_to_image_horizontal_deg": 77.39696995663098,
+        "hip_knee_center_delta_px": -63.5588264465332,
+        "hip_ankle_vertical_delta_px": -126.78534507751465,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 160.54039364893518,
+        "hip_ankle_delta_smoothed_px": -126.78534507751465,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 69,
+        "timestamp_s": 4.6,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 155.77784925402676,
+        "hip_angle_proxy_deg": 147.27424219684323,
+        "torso_to_image_horizontal_deg": 73.54693421128012,
+        "hip_knee_center_delta_px": -59.86421585083008,
+        "hip_ankle_vertical_delta_px": -122.64432907104492,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 155.77784925402676,
+        "hip_ankle_delta_smoothed_px": -122.64432907104492,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 70,
+        "timestamp_s": 4.666666666666667,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 149.60145082177303,
+        "hip_angle_proxy_deg": 142.60098688771689,
+        "torso_to_image_horizontal_deg": 74.28008094360557,
+        "hip_knee_center_delta_px": -56.585683822631836,
+        "hip_ankle_vertical_delta_px": -122.61031150817871,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 149.60145082177303,
+        "hip_ankle_delta_smoothed_px": -122.61031150817871,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 71,
+        "timestamp_s": 4.733333333333333,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 133.44255862089443,
+        "hip_angle_proxy_deg": 129.42292857015195,
+        "torso_to_image_horizontal_deg": 72.72885213884355,
+        "hip_knee_center_delta_px": -53.25819969177246,
+        "hip_ankle_vertical_delta_px": -119.6341323852539,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 133.44255862089443,
+        "hip_ankle_delta_smoothed_px": -119.6341323852539,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 72,
+        "timestamp_s": 4.8,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 131.14685967139647,
+        "hip_angle_proxy_deg": 128.83105467749033,
+        "torso_to_image_horizontal_deg": 73.33713057691314,
+        "hip_knee_center_delta_px": -50.407419204711914,
+        "hip_ankle_vertical_delta_px": -115.12825012207031,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 131.14685967139647,
+        "hip_ankle_delta_smoothed_px": -115.12825012207031,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 73,
+        "timestamp_s": 4.866666666666666,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 128.90673948702428,
+        "hip_angle_proxy_deg": 126.8275695581606,
+        "torso_to_image_horizontal_deg": 72.83822668312953,
+        "hip_knee_center_delta_px": -50.108957290649414,
+        "hip_ankle_vertical_delta_px": -112.80077934265137,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 128.90673948702428,
+        "hip_ankle_delta_smoothed_px": -112.80077934265137,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 74,
+        "timestamp_s": 4.933333333333334,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 118.3099826528857,
+        "hip_angle_proxy_deg": 118.14650968094558,
+        "torso_to_image_horizontal_deg": 70.00631201875606,
+        "hip_knee_center_delta_px": -45.52522659301758,
+        "hip_ankle_vertical_delta_px": -109.74294662475586,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 118.3099826528857,
+        "hip_ankle_delta_smoothed_px": -109.74294662475586,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 75,
+        "timestamp_s": 5,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 113.02014077454263,
+        "hip_angle_proxy_deg": 114.3950598804414,
+        "torso_to_image_horizontal_deg": 70.50841232325558,
+        "hip_knee_center_delta_px": -43.15034866333008,
+        "hip_ankle_vertical_delta_px": -104.91053581237793,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 113.02014077454263,
+        "hip_ankle_delta_smoothed_px": -104.91053581237793,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 76,
+        "timestamp_s": 5.066666666666666,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 111.34830268050858,
+        "hip_angle_proxy_deg": 113.78173835339446,
+        "torso_to_image_horizontal_deg": 71.50588172179805,
+        "hip_knee_center_delta_px": -42.36062049865723,
+        "hip_ankle_vertical_delta_px": -103.12671661376953,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 111.34830268050858,
+        "hip_ankle_delta_smoothed_px": -103.12671661376953,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 77,
+        "timestamp_s": 5.133333333333334,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 105.27050705171152,
+        "hip_angle_proxy_deg": 105.75511473381839,
+        "torso_to_image_horizontal_deg": 69.78349880807852,
+        "hip_knee_center_delta_px": -34.88184928894043,
+        "hip_ankle_vertical_delta_px": -93.93699645996094,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 105.27050705171152,
+        "hip_ankle_delta_smoothed_px": -93.93699645996094,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 78,
+        "timestamp_s": 5.2,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 95.3941090778248,
+        "hip_angle_proxy_deg": 100.77161037409788,
+        "torso_to_image_horizontal_deg": 68.59454973863957,
+        "hip_knee_center_delta_px": -31.215791702270508,
+        "hip_ankle_vertical_delta_px": -87.77973175048828,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 98.31462786670238,
+        "hip_ankle_delta_smoothed_px": -89.2525863647461,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 79,
+        "timestamp_s": 5.266666666666667,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 97.98329503841255,
+        "hip_angle_proxy_deg": 98.54366166075336,
+        "torso_to_image_horizontal_deg": 64.55162941147636,
+        "hip_knee_center_delta_px": -30.866317749023438,
+        "hip_ankle_vertical_delta_px": -89.2525863647461,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 97.98329503841255,
+        "hip_ankle_delta_smoothed_px": -87.83632278442383,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 80,
+        "timestamp_s": 5.333333333333333,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 98.31462786670238,
+        "hip_angle_proxy_deg": 109.81435716197488,
+        "torso_to_image_horizontal_deg": 75.01176327357884,
+        "hip_knee_center_delta_px": -33.113508224487305,
+        "hip_ankle_vertical_delta_px": -87.83632278442383,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 95.3941090778248,
+        "hip_ankle_delta_smoothed_px": -87.77973175048828,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 81,
+        "timestamp_s": 5.4,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 93.76718584531831,
+        "hip_angle_proxy_deg": 104.53134214634919,
+        "torso_to_image_horizontal_deg": 71.6323669203869,
+        "hip_knee_center_delta_px": -30.69634437561035,
+        "hip_ankle_vertical_delta_px": -81.59626007080078,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 97.98329503841255,
+        "hip_ankle_delta_smoothed_px": -81.59626007080078,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 82,
+        "timestamp_s": 5.466666666666667,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 94.47133319487082,
+        "hip_angle_proxy_deg": 108.92090478907029,
+        "torso_to_image_horizontal_deg": 69.45177351998933,
+        "hip_knee_center_delta_px": -35.501461029052734,
+        "hip_ankle_vertical_delta_px": -79.46162223815918,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 95.95834648929639,
+        "hip_ankle_delta_smoothed_px": -81.59626007080078,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 83,
+        "timestamp_s": 5.533333333333333,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 144.45946297649178,
+        "hip_angle_proxy_deg": 171.06882281288182,
+        "torso_to_image_horizontal_deg": 79.03971548834001,
+        "hip_knee_center_delta_px": -43.9716911315918,
+        "hip_ankle_vertical_delta_px": -65.123291015625,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 95.2148398420836,
+        "hip_ankle_delta_smoothed_px": -80.52894115447998,
+        "angle_jump_flag": true
+      },
+      {
+        "sample_index": 84,
+        "timestamp_s": 5.6,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 95.95834648929639,
+        "hip_angle_proxy_deg": 104.16033954720568,
+        "torso_to_image_horizontal_deg": 72.99760906968575,
+        "hip_knee_center_delta_px": -28.157472610473633,
+        "hip_ankle_vertical_delta_px": -81.67814254760742,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 100.54928648292744,
+        "hip_ankle_delta_smoothed_px": -74.18074607849121,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 85,
+        "timestamp_s": 5.666666666666667,
+        "pose_status": "multiple_poses",
+        "knee_angle_deg": null,
+        "hip_angle_proxy_deg": null,
+        "torso_to_image_horizontal_deg": null,
+        "hip_knee_center_delta_px": null,
+        "hip_ankle_vertical_delta_px": null,
+        "observation_type": "unavailable",
+        "knee_angle_smoothed_deg": null,
+        "hip_ankle_delta_smoothed_px": null,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 86,
+        "timestamp_s": 5.733333333333333,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 105.1402264765585,
+        "hip_angle_proxy_deg": 109.05425703315301,
+        "torso_to_image_horizontal_deg": 72.39306982245967,
+        "hip_knee_center_delta_px": -24.991750717163086,
+        "hip_ankle_vertical_delta_px": -68.89986991882324,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 100.54928648292744,
+        "hip_ankle_delta_smoothed_px": -79.06188011169434,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 87,
+        "timestamp_s": 5.8,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 120.45994115009212,
+        "hip_angle_proxy_deg": 119.70837764087136,
+        "torso_to_image_horizontal_deg": 67.43808878899131,
+        "hip_knee_center_delta_px": -37.08443641662598,
+        "hip_ankle_vertical_delta_px": -81.85194969177246,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 112.8000838133253,
+        "hip_ankle_delta_smoothed_px": -76.67741775512695,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 88,
+        "timestamp_s": 5.866666666666666,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 94.35811673119504,
+        "hip_angle_proxy_deg": 105.82444441879016,
+        "torso_to_image_horizontal_deg": 66.65561329574358,
+        "hip_knee_center_delta_px": -32.82111167907715,
+        "hip_ankle_vertical_delta_px": -76.44561767578125,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 105.1402264765585,
+        "hip_ankle_delta_smoothed_px": -76.44561767578125,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 89,
+        "timestamp_s": 5.933333333333334,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 126.33963712248188,
+        "hip_angle_proxy_deg": 127.89616055291181,
+        "torso_to_image_horizontal_deg": 67.00847094909044,
+        "hip_knee_center_delta_px": -40.2410888671875,
+        "hip_ankle_vertical_delta_px": -76.90921783447266,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 109.37355114262901,
+        "hip_ankle_delta_smoothed_px": -76.44561767578125,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 90,
+        "timestamp_s": 6,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 102.80966857420671,
+        "hip_angle_proxy_deg": 107.43690399516088,
+        "torso_to_image_horizontal_deg": 59.24913259385253,
+        "hip_knee_center_delta_px": -34.28323745727539,
+        "hip_ankle_vertical_delta_px": -67.08409309387207,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 109.37355114262901,
+        "hip_ankle_delta_smoothed_px": -71.56757354736328,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 91,
+        "timestamp_s": 6.066666666666666,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 109.37355114262901,
+        "hip_angle_proxy_deg": 114.96392424174222,
+        "torso_to_image_horizontal_deg": 57.62137286310553,
+        "hip_knee_center_delta_px": -35.74968338012695,
+        "hip_ankle_vertical_delta_px": -71.56757354736328,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 109.37355114262901,
+        "hip_ankle_delta_smoothed_px": -68.79209518432617,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 92,
+        "timestamp_s": 6.133333333333334,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 126.7196363496084,
+        "hip_angle_proxy_deg": 124.17854084642853,
+        "torso_to_image_horizontal_deg": 68.56503509665747,
+        "hip_knee_center_delta_px": -25.743398666381836,
+        "hip_ankle_vertical_delta_px": -66.23611450195312,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 105.8833176578591,
+        "hip_ankle_delta_smoothed_px": -67.08409309387207,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 93,
+        "timestamp_s": 6.2,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 105.8833176578591,
+        "hip_angle_proxy_deg": 111.93792377780208,
+        "torso_to_image_horizontal_deg": 68.33338157873587,
+        "hip_knee_center_delta_px": -24.789104461669922,
+        "hip_ankle_vertical_delta_px": -68.79209518432617,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 109.37355114262901,
+        "hip_ankle_delta_smoothed_px": -68.79209518432617,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 94,
+        "timestamp_s": 6.266666666666667,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 99.22859349090844,
+        "hip_angle_proxy_deg": 104.10817977869048,
+        "torso_to_image_horizontal_deg": 75.08689260533794,
+        "hip_knee_center_delta_px": -17.88442611694336,
+        "hip_ankle_vertical_delta_px": -63.948097229003906,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 109.66374141739914,
+        "hip_ankle_delta_smoothed_px": -68.06256294250488,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 95,
+        "timestamp_s": 6.333333333333333,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 116.37172818704839,
+        "hip_angle_proxy_deg": 119.18813067854961,
+        "torso_to_image_horizontal_deg": 70.11252444471464,
+        "hip_knee_center_delta_px": -26.364755630493164,
+        "hip_ankle_vertical_delta_px": -69.81399536132812,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 109.66374141739914,
+        "hip_ankle_delta_smoothed_px": -68.79209518432617,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 96,
+        "timestamp_s": 6.4,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 109.66374141739914,
+        "hip_angle_proxy_deg": 115.76567579266877,
+        "torso_to_image_horizontal_deg": 64.4581289264465,
+        "hip_knee_center_delta_px": -27.821130752563477,
+        "hip_ankle_vertical_delta_px": -68.06256294250488,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 116.37172818704839,
+        "hip_ankle_delta_smoothed_px": -69.81399536132812,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 97,
+        "timestamp_s": 6.466666666666667,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 129.48621926614027,
+        "hip_angle_proxy_deg": 125.6346102392673,
+        "torso_to_image_horizontal_deg": 67.32241255927374,
+        "hip_knee_center_delta_px": -34.584102630615234,
+        "hip_ankle_vertical_delta_px": -71.46949768066406,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 116.37172818704839,
+        "hip_ankle_delta_smoothed_px": -71.46949768066406,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 98,
+        "timestamp_s": 6.533333333333333,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 153.99428827912587,
+        "hip_angle_proxy_deg": 142.54894568688854,
+        "torso_to_image_horizontal_deg": 71.10523731497615,
+        "hip_knee_center_delta_px": -37.74401664733887,
+        "hip_ankle_vertical_delta_px": -80.08252143859863,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 129.48621926614027,
+        "hip_ankle_delta_smoothed_px": -77.45361328125,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 99,
+        "timestamp_s": 6.6,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 115.27891514567608,
+        "hip_angle_proxy_deg": 116.54863694745308,
+        "torso_to_image_horizontal_deg": 69.25223543726034,
+        "hip_knee_center_delta_px": -35.26425361633301,
+        "hip_ankle_vertical_delta_px": -77.45361328125,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 138.5654531246417,
+        "hip_ankle_delta_smoothed_px": -78.76806735992432,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 100,
+        "timestamp_s": 6.666666666666667,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 147.6446869831431,
+        "hip_angle_proxy_deg": 140.0531046625671,
+        "torso_to_image_horizontal_deg": 75.58599308954693,
+        "hip_knee_center_delta_px": -39.04858589172363,
+        "hip_ankle_vertical_delta_px": -88.38088989257812,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 147.6446869831431,
+        "hip_ankle_delta_smoothed_px": -80.08252143859863,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 101,
+        "timestamp_s": 6.733333333333333,
+        "pose_status": "no_pose",
+        "knee_angle_deg": null,
+        "hip_angle_proxy_deg": null,
+        "torso_to_image_horizontal_deg": null,
+        "hip_knee_center_delta_px": null,
+        "hip_ankle_vertical_delta_px": null,
+        "observation_type": "unavailable",
+        "knee_angle_smoothed_deg": null,
+        "hip_ankle_delta_smoothed_px": null,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 102,
+        "timestamp_s": 6.8,
+        "pose_status": "no_pose",
+        "knee_angle_deg": null,
+        "hip_angle_proxy_deg": null,
+        "torso_to_image_horizontal_deg": null,
+        "hip_knee_center_delta_px": null,
+        "hip_ankle_vertical_delta_px": null,
+        "observation_type": "unavailable",
+        "knee_angle_smoothed_deg": null,
+        "hip_ankle_delta_smoothed_px": null,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 103,
+        "timestamp_s": 6.866666666666666,
+        "pose_status": "no_pose",
+        "knee_angle_deg": null,
+        "hip_angle_proxy_deg": null,
+        "torso_to_image_horizontal_deg": null,
+        "hip_knee_center_delta_px": null,
+        "hip_ankle_vertical_delta_px": null,
+        "observation_type": "unavailable",
+        "knee_angle_smoothed_deg": null,
+        "hip_ankle_delta_smoothed_px": null,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 104,
+        "timestamp_s": 6.933333333333334,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 169.43948141141814,
+        "hip_angle_proxy_deg": 151.7258066768988,
+        "torso_to_image_horizontal_deg": 68.33493730717154,
+        "hip_knee_center_delta_px": -49.6486759185791,
+        "hip_ankle_vertical_delta_px": -100.02837181091309,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 102.86199598320948,
+        "hip_ankle_delta_smoothed_px": -92.99463272094727,
+        "angle_jump_flag": true
+      },
+      {
+        "sample_index": 105,
+        "timestamp_s": 7,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 102.86199598320948,
+        "hip_angle_proxy_deg": 109.86910011700012,
+        "torso_to_image_horizontal_deg": 72.20399443662126,
+        "hip_knee_center_delta_px": -35.699214935302734,
+        "hip_ankle_vertical_delta_px": -92.99463272094727,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 102.71051439503776,
+        "hip_ankle_delta_smoothed_px": -93.09638500213623,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 106,
+        "timestamp_s": 7.066666666666666,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 95.45482500061891,
+        "hip_angle_proxy_deg": 102.81982865254483,
+        "torso_to_image_horizontal_deg": 70.86819086288575,
+        "hip_knee_center_delta_px": -30.848236083984375,
+        "hip_ankle_vertical_delta_px": -89.29570198059082,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 102.86199598320948,
+        "hip_ankle_delta_smoothed_px": -93.1981372833252,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 107,
+        "timestamp_s": 7.133333333333334,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 102.55903280686606,
+        "hip_angle_proxy_deg": 108.95299984030622,
+        "torso_to_image_horizontal_deg": 72.27549717102654,
+        "hip_knee_center_delta_px": -33.91728401184082,
+        "hip_ankle_vertical_delta_px": -93.1981372833252,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 102.86199598320948,
+        "hip_ankle_delta_smoothed_px": -93.1981372833252,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 108,
+        "timestamp_s": 7.2,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 117.71230441860672,
+        "hip_angle_proxy_deg": 120.49953315515674,
+        "torso_to_image_horizontal_deg": 71.64040698906017,
+        "hip_knee_center_delta_px": -41.832275390625,
+        "hip_ankle_vertical_delta_px": -103.20636749267578,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 110.97994339171916,
+        "hip_ankle_delta_smoothed_px": -101.07925415039062,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 109,
+        "timestamp_s": 7.266666666666667,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 110.97994339171916,
+        "hip_angle_proxy_deg": 116.46275484391704,
+        "torso_to_image_horizontal_deg": 71.2827958037277,
+        "hip_knee_center_delta_px": -40.40719985961914,
+        "hip_ankle_vertical_delta_px": -101.07925415039062,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 117.71230441860672,
+        "hip_ankle_delta_smoothed_px": -103.20636749267578,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 110,
+        "timestamp_s": 7.333333333333333,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 128.31543591652638,
+        "hip_angle_proxy_deg": 129.79202767655985,
+        "torso_to_image_horizontal_deg": 72.21005864791317,
+        "hip_knee_center_delta_px": -51.68612480163574,
+        "hip_ankle_vertical_delta_px": -111.91391944885254,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 128.31543591652638,
+        "hip_ankle_delta_smoothed_px": -111.91391944885254,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 111,
+        "timestamp_s": 7.4,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 143.19923647065866,
+        "hip_angle_proxy_deg": 144.76488740004885,
+        "torso_to_image_horizontal_deg": 76.337424440255,
+        "hip_knee_center_delta_px": -53.92576217651367,
+        "hip_ankle_vertical_delta_px": -114.76753234863281,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 143.19923647065866,
+        "hip_ankle_delta_smoothed_px": -114.76753234863281,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 112,
+        "timestamp_s": 7.466666666666667,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 146.69177948911243,
+        "hip_angle_proxy_deg": 146.50401263150343,
+        "torso_to_image_horizontal_deg": 76.09719221015948,
+        "hip_knee_center_delta_px": -56.14208221435547,
+        "hip_ankle_vertical_delta_px": -118.24112892150879,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 146.69177948911243,
+        "hip_ankle_delta_smoothed_px": -118.24112892150879,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 113,
+        "timestamp_s": 7.533333333333333,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 160.99688277471873,
+        "hip_angle_proxy_deg": 160.76475539846703,
+        "torso_to_image_horizontal_deg": 81.0285395654421,
+        "hip_knee_center_delta_px": -62.54533767700195,
+        "hip_ankle_vertical_delta_px": -127.58108139038086,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 160.99688277471873,
+        "hip_ankle_delta_smoothed_px": -127.58108139038086,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 114,
+        "timestamp_s": 7.6,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 169.93629579039913,
+        "hip_angle_proxy_deg": 167.09325430808497,
+        "torso_to_image_horizontal_deg": 80.72897029668265,
+        "hip_knee_center_delta_px": -62.66009330749512,
+        "hip_ankle_vertical_delta_px": -129.0590000152588,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 169.93629579039913,
+        "hip_ankle_delta_smoothed_px": -127.58108139038086,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 115,
+        "timestamp_s": 7.666666666666667,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 174.09278548368232,
+        "hip_angle_proxy_deg": 167.99461983228295,
+        "torso_to_image_horizontal_deg": 79.63928780775113,
+        "hip_knee_center_delta_px": -64.49126243591309,
+        "hip_ankle_vertical_delta_px": -131.6045093536377,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 174.09278548368232,
+        "hip_ankle_delta_smoothed_px": -127.58108139038086,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 116,
+        "timestamp_s": 7.733333333333333,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 176.17321897254803,
+        "hip_angle_proxy_deg": 175.0358864167567,
+        "torso_to_image_horizontal_deg": 82.50845793808953,
+        "hip_knee_center_delta_px": -63.82418632507324,
+        "hip_ankle_vertical_delta_px": -126.69339179992676,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 176.17321897254803,
+        "hip_ankle_delta_smoothed_px": -127.43782997131348,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 117,
+        "timestamp_s": 7.8,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 177.78043209514988,
+        "hip_angle_proxy_deg": 176.2904866565017,
+        "torso_to_image_horizontal_deg": 83.64955862570747,
+        "hip_knee_center_delta_px": -64.9489688873291,
+        "hip_ankle_vertical_delta_px": -127.43782997131348,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 176.7125584615917,
+        "hip_ankle_delta_smoothed_px": -127.40079402923584,
+        "angle_jump_flag": false
+      },
+      {
+        "sample_index": 118,
+        "timestamp_s": 7.866666666666666,
+        "pose_status": "single_pose",
+        "knee_angle_deg": 177.25189795063537,
+        "hip_angle_proxy_deg": 175.4676415939368,
+        "torso_to_image_horizontal_deg": 82.92139555842206,
+        "hip_knee_center_delta_px": -65.51347732543945,
+        "hip_ankle_vertical_delta_px": -127.3637580871582,
+        "observation_type": "derived_from_pose_estimates",
+        "knee_angle_smoothed_deg": 177.25189795063537,
+        "hip_ankle_delta_smoothed_px": -127.3637580871582,
+        "angle_jump_flag": false
+      }
+    ]
+  },
+  "bar_path": {
+    "method": "manual_seed_anchored_adaptive_template",
+    "timestamp_source": "frame_index_divided_by_reported_fps",
+    "fps": 30,
+    "width": 270,
+    "height": 480,
+    "total_frames": 236,
+    "manual_seed_frames": 1,
+    "tracked_frames": 235,
+    "anchor_match_frames": 157,
+    "adaptive_match_frames": 78,
+    "unavailable_frames": 0,
+    "tracking_coverage": 1,
+    "horizontal_span_px": 21,
+    "review_required": true,
+    "uncertainty": "A user marks the visible bar end on frame 0; later points are image-match candidates, not independently verified bar centers. Recent patches adapt only after a backward check; drift remains possible. Scores are not probabilities. No interpolation. Tracking stops after five consecutive rejected matches. Camera shake, rotation, scale change and look-alike objects may cause error. Horizontal span of tracked points only is not a squat-rule verdict.",
+    "points": [
+      {
+        "frame_index": 0,
+        "timestamp_s": 0,
+        "x": 0.594796,
+        "y": 0.36952,
+        "match_score": null,
+        "status": "manual_seed",
+        "observation_type": "manual_image_mark"
+      },
+      {
+        "frame_index": 1,
+        "timestamp_s": 0.0333,
+        "x": 0.594796,
+        "y": 0.36952,
+        "match_score": 0.9868,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 2,
+        "timestamp_s": 0.0667,
+        "x": 0.594796,
+        "y": 0.36952,
+        "match_score": 0.95,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 3,
+        "timestamp_s": 0.1,
+        "x": 0.591078,
+        "y": 0.36952,
+        "match_score": 0.9693,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 4,
+        "timestamp_s": 0.1333,
+        "x": 0.591078,
+        "y": 0.36952,
+        "match_score": 0.9737,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 5,
+        "timestamp_s": 0.1667,
+        "x": 0.591078,
+        "y": 0.36952,
+        "match_score": 0.9245,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 6,
+        "timestamp_s": 0.2,
+        "x": 0.587361,
+        "y": 0.36952,
+        "match_score": 0.9532,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 7,
+        "timestamp_s": 0.2333,
+        "x": 0.587361,
+        "y": 0.36952,
+        "match_score": 0.945,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 8,
+        "timestamp_s": 0.2667,
+        "x": 0.583643,
+        "y": 0.371608,
+        "match_score": 0.9581,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 9,
+        "timestamp_s": 0.3,
+        "x": 0.583643,
+        "y": 0.371608,
+        "match_score": 0.9331,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 10,
+        "timestamp_s": 0.3333,
+        "x": 0.579926,
+        "y": 0.373695,
+        "match_score": 0.9708,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 11,
+        "timestamp_s": 0.3667,
+        "x": 0.576208,
+        "y": 0.375783,
+        "match_score": 0.9256,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 12,
+        "timestamp_s": 0.4,
+        "x": 0.576208,
+        "y": 0.377871,
+        "match_score": 0.9502,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 13,
+        "timestamp_s": 0.4333,
+        "x": 0.572491,
+        "y": 0.379958,
+        "match_score": 0.9643,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 14,
+        "timestamp_s": 0.4667,
+        "x": 0.568773,
+        "y": 0.384134,
+        "match_score": 0.8609,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 15,
+        "timestamp_s": 0.5,
+        "x": 0.568773,
+        "y": 0.386221,
+        "match_score": 0.8978,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 16,
+        "timestamp_s": 0.5333,
+        "x": 0.565056,
+        "y": 0.392484,
+        "match_score": 0.8719,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 17,
+        "timestamp_s": 0.5667,
+        "x": 0.565056,
+        "y": 0.39666,
+        "match_score": 0.8475,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 18,
+        "timestamp_s": 0.6,
+        "x": 0.561338,
+        "y": 0.402923,
+        "match_score": 0.8502,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 19,
+        "timestamp_s": 0.6333,
+        "x": 0.557621,
+        "y": 0.409186,
+        "match_score": 0.8286,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 20,
+        "timestamp_s": 0.6667,
+        "x": 0.557621,
+        "y": 0.415449,
+        "match_score": 0.8602,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 21,
+        "timestamp_s": 0.7,
+        "x": 0.557621,
+        "y": 0.4238,
+        "match_score": 0.8644,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 22,
+        "timestamp_s": 0.7333,
+        "x": 0.557621,
+        "y": 0.430063,
+        "match_score": 0.8373,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 23,
+        "timestamp_s": 0.7667,
+        "x": 0.553903,
+        "y": 0.438413,
+        "match_score": 0.8528,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 24,
+        "timestamp_s": 0.8,
+        "x": 0.553903,
+        "y": 0.446764,
+        "match_score": 0.8737,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 25,
+        "timestamp_s": 0.8333,
+        "x": 0.553903,
+        "y": 0.455115,
+        "match_score": 0.8758,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 26,
+        "timestamp_s": 0.8667,
+        "x": 0.553903,
+        "y": 0.463466,
+        "match_score": 0.8496,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 27,
+        "timestamp_s": 0.9,
+        "x": 0.553903,
+        "y": 0.471816,
+        "match_score": 0.8259,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 28,
+        "timestamp_s": 0.9333,
+        "x": 0.550186,
+        "y": 0.482255,
+        "match_score": 0.8202,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 29,
+        "timestamp_s": 0.9667,
+        "x": 0.550186,
+        "y": 0.490605,
+        "match_score": 0.8517,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 30,
+        "timestamp_s": 1,
+        "x": 0.550186,
+        "y": 0.498956,
+        "match_score": 0.8305,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 31,
+        "timestamp_s": 1.0333,
+        "x": 0.546468,
+        "y": 0.507307,
+        "match_score": 0.8227,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 32,
+        "timestamp_s": 1.0667,
+        "x": 0.546468,
+        "y": 0.515658,
+        "match_score": 0.8128,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 33,
+        "timestamp_s": 1.1,
+        "x": 0.542751,
+        "y": 0.524008,
+        "match_score": 0.7761,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 34,
+        "timestamp_s": 1.1333,
+        "x": 0.542751,
+        "y": 0.532359,
+        "match_score": 0.7642,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 35,
+        "timestamp_s": 1.1667,
+        "x": 0.539033,
+        "y": 0.54071,
+        "match_score": 0.772,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 36,
+        "timestamp_s": 1.2,
+        "x": 0.539033,
+        "y": 0.546973,
+        "match_score": 0.748,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 37,
+        "timestamp_s": 1.2333,
+        "x": 0.535316,
+        "y": 0.555324,
+        "match_score": 0.7478,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 38,
+        "timestamp_s": 1.2667,
+        "x": 0.535316,
+        "y": 0.561587,
+        "match_score": 0.7078,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 39,
+        "timestamp_s": 1.3,
+        "x": 0.535316,
+        "y": 0.56785,
+        "match_score": 0.9582,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 40,
+        "timestamp_s": 1.3333,
+        "x": 0.535316,
+        "y": 0.574113,
+        "match_score": 0.9595,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 41,
+        "timestamp_s": 1.3667,
+        "x": 0.535316,
+        "y": 0.580376,
+        "match_score": 0.9869,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 42,
+        "timestamp_s": 1.4,
+        "x": 0.531599,
+        "y": 0.586639,
+        "match_score": 0.9433,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 43,
+        "timestamp_s": 1.4333,
+        "x": 0.531599,
+        "y": 0.592902,
+        "match_score": 0.9371,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 44,
+        "timestamp_s": 1.4667,
+        "x": 0.531599,
+        "y": 0.597077,
+        "match_score": 0.9075,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 45,
+        "timestamp_s": 1.5,
+        "x": 0.531599,
+        "y": 0.601253,
+        "match_score": 0.95,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 46,
+        "timestamp_s": 1.5333,
+        "x": 0.531599,
+        "y": 0.605428,
+        "match_score": 0.9419,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 47,
+        "timestamp_s": 1.5667,
+        "x": 0.531599,
+        "y": 0.609603,
+        "match_score": 0.9699,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 48,
+        "timestamp_s": 1.6,
+        "x": 0.531599,
+        "y": 0.613779,
+        "match_score": 0.9485,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 49,
+        "timestamp_s": 1.6333,
+        "x": 0.531599,
+        "y": 0.617954,
+        "match_score": 0.9613,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 50,
+        "timestamp_s": 1.6667,
+        "x": 0.531599,
+        "y": 0.622129,
+        "match_score": 0.9672,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 51,
+        "timestamp_s": 1.7,
+        "x": 0.531599,
+        "y": 0.626305,
+        "match_score": 0.967,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 52,
+        "timestamp_s": 1.7333,
+        "x": 0.531599,
+        "y": 0.63048,
+        "match_score": 0.9304,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 53,
+        "timestamp_s": 1.7667,
+        "x": 0.531599,
+        "y": 0.634656,
+        "match_score": 0.9029,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 54,
+        "timestamp_s": 1.8,
+        "x": 0.531599,
+        "y": 0.638831,
+        "match_score": 0.9078,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 55,
+        "timestamp_s": 1.8333,
+        "x": 0.531599,
+        "y": 0.643006,
+        "match_score": 0.9171,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 56,
+        "timestamp_s": 1.8667,
+        "x": 0.531599,
+        "y": 0.649269,
+        "match_score": 0.9325,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 57,
+        "timestamp_s": 1.9,
+        "x": 0.531599,
+        "y": 0.655532,
+        "match_score": 0.928,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 58,
+        "timestamp_s": 1.9333,
+        "x": 0.531599,
+        "y": 0.661795,
+        "match_score": 0.9536,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 59,
+        "timestamp_s": 1.9667,
+        "x": 0.531599,
+        "y": 0.668058,
+        "match_score": 0.9359,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 60,
+        "timestamp_s": 2,
+        "x": 0.531599,
+        "y": 0.672234,
+        "match_score": 0.9709,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 61,
+        "timestamp_s": 2.0333,
+        "x": 0.531599,
+        "y": 0.676409,
+        "match_score": 0.9555,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 62,
+        "timestamp_s": 2.0667,
+        "x": 0.531599,
+        "y": 0.678497,
+        "match_score": 0.9538,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 63,
+        "timestamp_s": 2.1,
+        "x": 0.531599,
+        "y": 0.680585,
+        "match_score": 0.9858,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 64,
+        "timestamp_s": 2.1333,
+        "x": 0.531599,
+        "y": 0.680585,
+        "match_score": 0.971,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 65,
+        "timestamp_s": 2.1667,
+        "x": 0.531599,
+        "y": 0.680585,
+        "match_score": 0.9678,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 66,
+        "timestamp_s": 2.2,
+        "x": 0.531599,
+        "y": 0.678497,
+        "match_score": 0.9792,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 67,
+        "timestamp_s": 2.2333,
+        "x": 0.531599,
+        "y": 0.674322,
+        "match_score": 0.9567,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 68,
+        "timestamp_s": 2.2667,
+        "x": 0.531599,
+        "y": 0.668058,
+        "match_score": 0.9646,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 69,
+        "timestamp_s": 2.3,
+        "x": 0.531599,
+        "y": 0.661795,
+        "match_score": 0.9437,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 70,
+        "timestamp_s": 2.3333,
+        "x": 0.531599,
+        "y": 0.653445,
+        "match_score": 0.9481,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 71,
+        "timestamp_s": 2.3667,
+        "x": 0.531599,
+        "y": 0.645094,
+        "match_score": 0.9365,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 72,
+        "timestamp_s": 2.4,
+        "x": 0.531599,
+        "y": 0.636743,
+        "match_score": 0.909,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 73,
+        "timestamp_s": 2.4333,
+        "x": 0.531599,
+        "y": 0.628392,
+        "match_score": 0.9108,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 74,
+        "timestamp_s": 2.4667,
+        "x": 0.531599,
+        "y": 0.620042,
+        "match_score": 0.9151,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 75,
+        "timestamp_s": 2.5,
+        "x": 0.531599,
+        "y": 0.611691,
+        "match_score": 0.9603,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 76,
+        "timestamp_s": 2.5333,
+        "x": 0.531599,
+        "y": 0.60334,
+        "match_score": 0.9632,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 77,
+        "timestamp_s": 2.5667,
+        "x": 0.531599,
+        "y": 0.59499,
+        "match_score": 0.935,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 78,
+        "timestamp_s": 2.6,
+        "x": 0.531599,
+        "y": 0.586639,
+        "match_score": 0.9337,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 79,
+        "timestamp_s": 2.6333,
+        "x": 0.531599,
+        "y": 0.578288,
+        "match_score": 0.9718,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 80,
+        "timestamp_s": 2.6667,
+        "x": 0.531599,
+        "y": 0.569937,
+        "match_score": 0.9644,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 81,
+        "timestamp_s": 2.7,
+        "x": 0.527881,
+        "y": 0.557411,
+        "match_score": 0.7019,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 82,
+        "timestamp_s": 2.7333,
+        "x": 0.527881,
+        "y": 0.549061,
+        "match_score": 0.7427,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 83,
+        "timestamp_s": 2.7667,
+        "x": 0.531599,
+        "y": 0.54071,
+        "match_score": 0.7536,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 84,
+        "timestamp_s": 2.8,
+        "x": 0.535316,
+        "y": 0.530271,
+        "match_score": 0.7528,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 85,
+        "timestamp_s": 2.8333,
+        "x": 0.535316,
+        "y": 0.521921,
+        "match_score": 0.7682,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 86,
+        "timestamp_s": 2.8667,
+        "x": 0.539033,
+        "y": 0.511482,
+        "match_score": 0.7548,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 87,
+        "timestamp_s": 2.9,
+        "x": 0.542751,
+        "y": 0.503132,
+        "match_score": 0.7912,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 88,
+        "timestamp_s": 2.9333,
+        "x": 0.542751,
+        "y": 0.494781,
+        "match_score": 0.8147,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 89,
+        "timestamp_s": 2.9667,
+        "x": 0.546468,
+        "y": 0.484342,
+        "match_score": 0.8593,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 90,
+        "timestamp_s": 3,
+        "x": 0.550186,
+        "y": 0.473904,
+        "match_score": 0.8146,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 91,
+        "timestamp_s": 3.0333,
+        "x": 0.550186,
+        "y": 0.465553,
+        "match_score": 0.8345,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 92,
+        "timestamp_s": 3.0667,
+        "x": 0.553903,
+        "y": 0.457203,
+        "match_score": 0.859,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 93,
+        "timestamp_s": 3.1,
+        "x": 0.557621,
+        "y": 0.448852,
+        "match_score": 0.8319,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 94,
+        "timestamp_s": 3.1333,
+        "x": 0.561338,
+        "y": 0.438413,
+        "match_score": 0.8517,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 95,
+        "timestamp_s": 3.1667,
+        "x": 0.565056,
+        "y": 0.430063,
+        "match_score": 0.8511,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 96,
+        "timestamp_s": 3.2,
+        "x": 0.568773,
+        "y": 0.419624,
+        "match_score": 0.8279,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 97,
+        "timestamp_s": 3.2333,
+        "x": 0.568773,
+        "y": 0.413361,
+        "match_score": 0.8241,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 98,
+        "timestamp_s": 3.2667,
+        "x": 0.572491,
+        "y": 0.40501,
+        "match_score": 0.8586,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 99,
+        "timestamp_s": 3.3,
+        "x": 0.576208,
+        "y": 0.394572,
+        "match_score": 0.8554,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 100,
+        "timestamp_s": 3.3333,
+        "x": 0.579926,
+        "y": 0.386221,
+        "match_score": 0.883,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 101,
+        "timestamp_s": 3.3667,
+        "x": 0.583643,
+        "y": 0.377871,
+        "match_score": 0.9309,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 102,
+        "timestamp_s": 3.4,
+        "x": 0.587361,
+        "y": 0.36952,
+        "match_score": 0.9351,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 103,
+        "timestamp_s": 3.4333,
+        "x": 0.591078,
+        "y": 0.363257,
+        "match_score": 0.9049,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 104,
+        "timestamp_s": 3.4667,
+        "x": 0.594796,
+        "y": 0.356994,
+        "match_score": 0.9348,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 105,
+        "timestamp_s": 3.5,
+        "x": 0.598513,
+        "y": 0.354906,
+        "match_score": 0.9417,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 106,
+        "timestamp_s": 3.5333,
+        "x": 0.60223,
+        "y": 0.354906,
+        "match_score": 0.9168,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 107,
+        "timestamp_s": 3.5667,
+        "x": 0.605948,
+        "y": 0.354906,
+        "match_score": 0.8653,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 108,
+        "timestamp_s": 3.6,
+        "x": 0.605948,
+        "y": 0.356994,
+        "match_score": 0.9184,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 109,
+        "timestamp_s": 3.6333,
+        "x": 0.605948,
+        "y": 0.356994,
+        "match_score": 0.8975,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 110,
+        "timestamp_s": 3.6667,
+        "x": 0.605948,
+        "y": 0.359081,
+        "match_score": 0.9112,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 111,
+        "timestamp_s": 3.7,
+        "x": 0.605948,
+        "y": 0.359081,
+        "match_score": 0.9334,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 112,
+        "timestamp_s": 3.7333,
+        "x": 0.605948,
+        "y": 0.359081,
+        "match_score": 0.9193,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 113,
+        "timestamp_s": 3.7667,
+        "x": 0.605948,
+        "y": 0.359081,
+        "match_score": 0.8894,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 114,
+        "timestamp_s": 3.8,
+        "x": 0.60223,
+        "y": 0.361169,
+        "match_score": 0.878,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 115,
+        "timestamp_s": 3.8333,
+        "x": 0.60223,
+        "y": 0.361169,
+        "match_score": 0.898,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 116,
+        "timestamp_s": 3.8667,
+        "x": 0.60223,
+        "y": 0.359081,
+        "match_score": 0.8846,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 117,
+        "timestamp_s": 3.9,
+        "x": 0.60223,
+        "y": 0.359081,
+        "match_score": 0.9141,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 118,
+        "timestamp_s": 3.9333,
+        "x": 0.60223,
+        "y": 0.359081,
+        "match_score": 0.9432,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 119,
+        "timestamp_s": 3.9667,
+        "x": 0.60223,
+        "y": 0.359081,
+        "match_score": 0.9426,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 120,
+        "timestamp_s": 4,
+        "x": 0.60223,
+        "y": 0.359081,
+        "match_score": 0.9417,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 121,
+        "timestamp_s": 4.0333,
+        "x": 0.60223,
+        "y": 0.359081,
+        "match_score": 0.9323,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 122,
+        "timestamp_s": 4.0667,
+        "x": 0.60223,
+        "y": 0.359081,
+        "match_score": 0.9042,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 123,
+        "timestamp_s": 4.1,
+        "x": 0.60223,
+        "y": 0.359081,
+        "match_score": 0.9042,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 124,
+        "timestamp_s": 4.1333,
+        "x": 0.60223,
+        "y": 0.359081,
+        "match_score": 0.9042,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 125,
+        "timestamp_s": 4.1667,
+        "x": 0.60223,
+        "y": 0.359081,
+        "match_score": 0.9373,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 126,
+        "timestamp_s": 4.2,
+        "x": 0.60223,
+        "y": 0.359081,
+        "match_score": 0.9299,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 127,
+        "timestamp_s": 4.2333,
+        "x": 0.60223,
+        "y": 0.359081,
+        "match_score": 0.899,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 128,
+        "timestamp_s": 4.2667,
+        "x": 0.598513,
+        "y": 0.359081,
+        "match_score": 0.8892,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 129,
+        "timestamp_s": 4.3,
+        "x": 0.598513,
+        "y": 0.359081,
+        "match_score": 0.9098,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 130,
+        "timestamp_s": 4.3333,
+        "x": 0.598513,
+        "y": 0.361169,
+        "match_score": 0.8966,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 131,
+        "timestamp_s": 4.3667,
+        "x": 0.594796,
+        "y": 0.361169,
+        "match_score": 0.8851,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 132,
+        "timestamp_s": 4.4,
+        "x": 0.594796,
+        "y": 0.363257,
+        "match_score": 0.8914,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 133,
+        "timestamp_s": 4.4333,
+        "x": 0.591078,
+        "y": 0.367432,
+        "match_score": 0.9586,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 134,
+        "timestamp_s": 4.4667,
+        "x": 0.587361,
+        "y": 0.371608,
+        "match_score": 0.9191,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 135,
+        "timestamp_s": 4.5,
+        "x": 0.587361,
+        "y": 0.377871,
+        "match_score": 0.9154,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 136,
+        "timestamp_s": 4.5333,
+        "x": 0.583643,
+        "y": 0.384134,
+        "match_score": 0.874,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 137,
+        "timestamp_s": 4.5667,
+        "x": 0.583643,
+        "y": 0.390397,
+        "match_score": 0.8867,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 138,
+        "timestamp_s": 4.6,
+        "x": 0.583643,
+        "y": 0.39666,
+        "match_score": 0.8573,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 139,
+        "timestamp_s": 4.6333,
+        "x": 0.579926,
+        "y": 0.402923,
+        "match_score": 0.8393,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 140,
+        "timestamp_s": 4.6667,
+        "x": 0.579926,
+        "y": 0.411273,
+        "match_score": 0.829,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 141,
+        "timestamp_s": 4.7,
+        "x": 0.579926,
+        "y": 0.417537,
+        "match_score": 0.8915,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 142,
+        "timestamp_s": 4.7333,
+        "x": 0.579926,
+        "y": 0.425887,
+        "match_score": 0.8841,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 143,
+        "timestamp_s": 4.7667,
+        "x": 0.579926,
+        "y": 0.43215,
+        "match_score": 0.8883,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 144,
+        "timestamp_s": 4.8,
+        "x": 0.579926,
+        "y": 0.438413,
+        "match_score": 0.8391,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 145,
+        "timestamp_s": 4.8333,
+        "x": 0.576208,
+        "y": 0.446764,
+        "match_score": 0.8491,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 146,
+        "timestamp_s": 4.8667,
+        "x": 0.576208,
+        "y": 0.453027,
+        "match_score": 0.8818,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 147,
+        "timestamp_s": 4.9,
+        "x": 0.576208,
+        "y": 0.45929,
+        "match_score": 0.8839,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 148,
+        "timestamp_s": 4.9333,
+        "x": 0.576208,
+        "y": 0.465553,
+        "match_score": 0.8672,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 149,
+        "timestamp_s": 4.9667,
+        "x": 0.576208,
+        "y": 0.471816,
+        "match_score": 0.8484,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 150,
+        "timestamp_s": 5,
+        "x": 0.572491,
+        "y": 0.478079,
+        "match_score": 0.8618,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 151,
+        "timestamp_s": 5.0333,
+        "x": 0.572491,
+        "y": 0.484342,
+        "match_score": 0.8691,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 152,
+        "timestamp_s": 5.0667,
+        "x": 0.572491,
+        "y": 0.490605,
+        "match_score": 0.807,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 153,
+        "timestamp_s": 5.1,
+        "x": 0.568773,
+        "y": 0.496868,
+        "match_score": 0.8259,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 154,
+        "timestamp_s": 5.1333,
+        "x": 0.568773,
+        "y": 0.505219,
+        "match_score": 0.8294,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 155,
+        "timestamp_s": 5.1667,
+        "x": 0.565056,
+        "y": 0.511482,
+        "match_score": 0.8263,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 156,
+        "timestamp_s": 5.2,
+        "x": 0.565056,
+        "y": 0.519833,
+        "match_score": 0.8195,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 157,
+        "timestamp_s": 5.2333,
+        "x": 0.561338,
+        "y": 0.526096,
+        "match_score": 0.8165,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 158,
+        "timestamp_s": 5.2667,
+        "x": 0.557621,
+        "y": 0.534447,
+        "match_score": 0.7939,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 159,
+        "timestamp_s": 5.3,
+        "x": 0.557621,
+        "y": 0.54071,
+        "match_score": 0.8068,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 160,
+        "timestamp_s": 5.3333,
+        "x": 0.553903,
+        "y": 0.546973,
+        "match_score": 0.7915,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 161,
+        "timestamp_s": 5.3667,
+        "x": 0.553903,
+        "y": 0.553236,
+        "match_score": 0.767,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 162,
+        "timestamp_s": 5.4,
+        "x": 0.550186,
+        "y": 0.559499,
+        "match_score": 0.7698,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 163,
+        "timestamp_s": 5.4333,
+        "x": 0.546468,
+        "y": 0.56785,
+        "match_score": 0.7531,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 164,
+        "timestamp_s": 5.4667,
+        "x": 0.542751,
+        "y": 0.572025,
+        "match_score": 0.7178,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 165,
+        "timestamp_s": 5.5,
+        "x": 0.539033,
+        "y": 0.578288,
+        "match_score": 0.716,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 166,
+        "timestamp_s": 5.5333,
+        "x": 0.539033,
+        "y": 0.584551,
+        "match_score": 0.7198,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 167,
+        "timestamp_s": 5.5667,
+        "x": 0.535316,
+        "y": 0.590814,
+        "match_score": 0.917,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 168,
+        "timestamp_s": 5.6,
+        "x": 0.535316,
+        "y": 0.597077,
+        "match_score": 0.9243,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 169,
+        "timestamp_s": 5.6333,
+        "x": 0.535316,
+        "y": 0.60334,
+        "match_score": 0.9255,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 170,
+        "timestamp_s": 5.6667,
+        "x": 0.535316,
+        "y": 0.609603,
+        "match_score": 0.9339,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 171,
+        "timestamp_s": 5.7,
+        "x": 0.535316,
+        "y": 0.615866,
+        "match_score": 0.9703,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 172,
+        "timestamp_s": 5.7333,
+        "x": 0.535316,
+        "y": 0.622129,
+        "match_score": 0.9088,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 173,
+        "timestamp_s": 5.7667,
+        "x": 0.535316,
+        "y": 0.628392,
+        "match_score": 0.929,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 174,
+        "timestamp_s": 5.8,
+        "x": 0.535316,
+        "y": 0.632568,
+        "match_score": 0.9106,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 175,
+        "timestamp_s": 5.8333,
+        "x": 0.535316,
+        "y": 0.636743,
+        "match_score": 0.9411,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 176,
+        "timestamp_s": 5.8667,
+        "x": 0.535316,
+        "y": 0.640919,
+        "match_score": 0.9392,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 177,
+        "timestamp_s": 5.9,
+        "x": 0.535316,
+        "y": 0.645094,
+        "match_score": 0.9229,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 178,
+        "timestamp_s": 5.9333,
+        "x": 0.535316,
+        "y": 0.649269,
+        "match_score": 0.9175,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 179,
+        "timestamp_s": 5.9667,
+        "x": 0.535316,
+        "y": 0.653445,
+        "match_score": 0.9218,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 180,
+        "timestamp_s": 6,
+        "x": 0.535316,
+        "y": 0.659708,
+        "match_score": 0.9545,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 181,
+        "timestamp_s": 6.0333,
+        "x": 0.535316,
+        "y": 0.665971,
+        "match_score": 0.9585,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 182,
+        "timestamp_s": 6.0667,
+        "x": 0.539033,
+        "y": 0.670146,
+        "match_score": 0.9215,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 183,
+        "timestamp_s": 6.1,
+        "x": 0.539033,
+        "y": 0.676409,
+        "match_score": 0.9363,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 184,
+        "timestamp_s": 6.1333,
+        "x": 0.539033,
+        "y": 0.680585,
+        "match_score": 0.9636,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 185,
+        "timestamp_s": 6.1667,
+        "x": 0.539033,
+        "y": 0.68476,
+        "match_score": 0.9592,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 186,
+        "timestamp_s": 6.2,
+        "x": 0.539033,
+        "y": 0.686848,
+        "match_score": 0.9607,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 187,
+        "timestamp_s": 6.2333,
+        "x": 0.539033,
+        "y": 0.688935,
+        "match_score": 0.9689,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 188,
+        "timestamp_s": 6.2667,
+        "x": 0.539033,
+        "y": 0.688935,
+        "match_score": 0.9708,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 189,
+        "timestamp_s": 6.3,
+        "x": 0.539033,
+        "y": 0.688935,
+        "match_score": 0.9755,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 190,
+        "timestamp_s": 6.3333,
+        "x": 0.539033,
+        "y": 0.686848,
+        "match_score": 0.9837,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 191,
+        "timestamp_s": 6.3667,
+        "x": 0.539033,
+        "y": 0.682672,
+        "match_score": 0.9762,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 192,
+        "timestamp_s": 6.4,
+        "x": 0.539033,
+        "y": 0.676409,
+        "match_score": 0.9601,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 193,
+        "timestamp_s": 6.4333,
+        "x": 0.539033,
+        "y": 0.670146,
+        "match_score": 0.9337,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 194,
+        "timestamp_s": 6.4667,
+        "x": 0.539033,
+        "y": 0.661795,
+        "match_score": 0.9599,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 195,
+        "timestamp_s": 6.5,
+        "x": 0.539033,
+        "y": 0.653445,
+        "match_score": 0.9499,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 196,
+        "timestamp_s": 6.5333,
+        "x": 0.539033,
+        "y": 0.645094,
+        "match_score": 0.9253,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 197,
+        "timestamp_s": 6.5667,
+        "x": 0.539033,
+        "y": 0.636743,
+        "match_score": 0.8914,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 198,
+        "timestamp_s": 6.6,
+        "x": 0.539033,
+        "y": 0.628392,
+        "match_score": 0.8958,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 199,
+        "timestamp_s": 6.6333,
+        "x": 0.539033,
+        "y": 0.620042,
+        "match_score": 0.9493,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 200,
+        "timestamp_s": 6.6667,
+        "x": 0.539033,
+        "y": 0.611691,
+        "match_score": 0.9546,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 201,
+        "timestamp_s": 6.7,
+        "x": 0.539033,
+        "y": 0.60334,
+        "match_score": 0.9238,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 202,
+        "timestamp_s": 6.7333,
+        "x": 0.542751,
+        "y": 0.59499,
+        "match_score": 0.9101,
+        "status": "adaptive_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 203,
+        "timestamp_s": 6.7667,
+        "x": 0.550186,
+        "y": 0.584551,
+        "match_score": 0.7045,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 204,
+        "timestamp_s": 6.8,
+        "x": 0.550186,
+        "y": 0.5762,
+        "match_score": 0.7037,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 205,
+        "timestamp_s": 6.8333,
+        "x": 0.553903,
+        "y": 0.56785,
+        "match_score": 0.7399,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 206,
+        "timestamp_s": 6.8667,
+        "x": 0.553903,
+        "y": 0.561587,
+        "match_score": 0.7736,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 207,
+        "timestamp_s": 6.9,
+        "x": 0.553903,
+        "y": 0.553236,
+        "match_score": 0.763,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 208,
+        "timestamp_s": 6.9333,
+        "x": 0.557621,
+        "y": 0.544885,
+        "match_score": 0.7933,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 209,
+        "timestamp_s": 6.9667,
+        "x": 0.561338,
+        "y": 0.536534,
+        "match_score": 0.7395,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 210,
+        "timestamp_s": 7,
+        "x": 0.561338,
+        "y": 0.530271,
+        "match_score": 0.7758,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 211,
+        "timestamp_s": 7.0333,
+        "x": 0.561338,
+        "y": 0.521921,
+        "match_score": 0.7946,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 212,
+        "timestamp_s": 7.0667,
+        "x": 0.565056,
+        "y": 0.51357,
+        "match_score": 0.8332,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 213,
+        "timestamp_s": 7.1,
+        "x": 0.568773,
+        "y": 0.505219,
+        "match_score": 0.8191,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 214,
+        "timestamp_s": 7.1333,
+        "x": 0.568773,
+        "y": 0.494781,
+        "match_score": 0.8543,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 215,
+        "timestamp_s": 7.1667,
+        "x": 0.572491,
+        "y": 0.48643,
+        "match_score": 0.8374,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 216,
+        "timestamp_s": 7.2,
+        "x": 0.572491,
+        "y": 0.475992,
+        "match_score": 0.8585,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 217,
+        "timestamp_s": 7.2333,
+        "x": 0.576208,
+        "y": 0.465553,
+        "match_score": 0.8444,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 218,
+        "timestamp_s": 7.2667,
+        "x": 0.576208,
+        "y": 0.453027,
+        "match_score": 0.8151,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 219,
+        "timestamp_s": 7.3,
+        "x": 0.579926,
+        "y": 0.442589,
+        "match_score": 0.8283,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 220,
+        "timestamp_s": 7.3333,
+        "x": 0.583643,
+        "y": 0.430063,
+        "match_score": 0.8404,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 221,
+        "timestamp_s": 7.3667,
+        "x": 0.587361,
+        "y": 0.417537,
+        "match_score": 0.8264,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 222,
+        "timestamp_s": 7.4,
+        "x": 0.587361,
+        "y": 0.407098,
+        "match_score": 0.8207,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 223,
+        "timestamp_s": 7.4333,
+        "x": 0.591078,
+        "y": 0.394572,
+        "match_score": 0.8211,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 224,
+        "timestamp_s": 7.4667,
+        "x": 0.594796,
+        "y": 0.386221,
+        "match_score": 0.847,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 225,
+        "timestamp_s": 7.5,
+        "x": 0.598513,
+        "y": 0.377871,
+        "match_score": 0.841,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 226,
+        "timestamp_s": 7.5333,
+        "x": 0.598513,
+        "y": 0.36952,
+        "match_score": 0.8551,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 227,
+        "timestamp_s": 7.5667,
+        "x": 0.60223,
+        "y": 0.361169,
+        "match_score": 0.9113,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 228,
+        "timestamp_s": 7.6,
+        "x": 0.60223,
+        "y": 0.356994,
+        "match_score": 0.8845,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 229,
+        "timestamp_s": 7.6333,
+        "x": 0.60223,
+        "y": 0.354906,
+        "match_score": 0.8839,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 230,
+        "timestamp_s": 7.6667,
+        "x": 0.60223,
+        "y": 0.354906,
+        "match_score": 0.8838,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 231,
+        "timestamp_s": 7.7,
+        "x": 0.60223,
+        "y": 0.354906,
+        "match_score": 0.9006,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 232,
+        "timestamp_s": 7.7333,
+        "x": 0.60223,
+        "y": 0.356994,
+        "match_score": 0.901,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 233,
+        "timestamp_s": 7.7667,
+        "x": 0.60223,
+        "y": 0.359081,
+        "match_score": 0.9241,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 234,
+        "timestamp_s": 7.8,
+        "x": 0.60223,
+        "y": 0.361169,
+        "match_score": 0.8925,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      },
+      {
+        "frame_index": 235,
+        "timestamp_s": 7.8333,
+        "x": 0.60223,
+        "y": 0.361169,
+        "match_score": 0.9271,
+        "status": "template_match",
+        "observation_type": "image_match_candidate"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "rep_id": 1,
+      "rule_id": "SQ01",
+      "rule_name": "Squat depth below parallel",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          2,
+          15,
+          17,
+          33,
+          35
+        ],
+        "combined_pdf_pages": [
+          5,
+          18,
+          20,
+          36,
+          38
+        ],
+        "sections": [
+          "Figure 2-1: profile depth landmarks",
+          "Squat Depth – Safety and Importance",
+          "Figure 2-10",
+          "The Important Things You’re Going to Do Wrong: Depth"
+        ]
+      },
+      "standard": "The hip-crease landmark must descend lower than the upper edge of the patella at the bottom of the squat. Equality is not below parallel.",
+      "side_view_assessability": "conditional",
+      "result": "cannot_assess",
+      "evidence": [
+        {
+          "measurement_key": "hip_knee_center_delta_px",
+          "value": -25.54,
+          "unit": "px",
+          "timestamp_s": 2.1333,
+          "frame_index": null,
+          "sample_index": 32,
+          "observation_type": "derived",
+          "uncertainty": "Derived from estimated 2D joints at requested browser seek time; not exact anatomy or a floor-calibrated measurement.",
+          "provenance": "automatic"
+        }
+      ],
+      "explanation": "Insufficient verified evidence: valid side view, level or rectified floor, reliable bottom frame, anatomical depth landmarks or validated proxy, usable error bound.",
+      "feedback": "Record a clear side view with the hip crease and kneecap visible, or have a qualified reviewer confirm the landmarks.",
+      "uncertainty": "Pose-estimated hip and knee centers are not the exact source landmarks. Model visibility is not a pixel error bound. Do not use joint-center sign alone to assert compliance.",
+      "missing_evidence_gates": [
+        "valid_side_view",
+        "level_or_rectified_floor",
+        "reliable_bottom_frame",
+        "anatomical_depth_landmarks_or_validated_proxy",
+        "usable_error_bound"
+      ],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 1,
+      "rule_id": "SQ02",
+      "rule_name": "Vertical bar path",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          6,
+          7,
+          11
+        ],
+        "combined_pdf_pages": [
+          9,
+          10,
+          14
+        ],
+        "sections": [
+          "Loaded Human Movement",
+          "Figure 2-3",
+          "Bar alignment through the range of motion"
+        ]
+      },
+      "standard": "The reference favors a vertically traveling bar with minimal horizontal movement. It does not specify an allowable drift distance.",
+      "side_view_assessability": "conditional",
+      "result": "cannot_assess",
+      "evidence": [
+        {
+          "measurement_key": "bar_candidate_coverage",
+          "value": 1,
+          "unit": "ratio",
+          "timestamp_s": 0.4667,
+          "frame_index": null,
+          "sample_index": null,
+          "observation_type": "derived",
+          "uncertainty": "Fraction of decoded frame points present in candidate rep; coverage is not tracking accuracy.",
+          "provenance": "automatic"
+        },
+        {
+          "measurement_key": "bar_image_x_range_px",
+          "value": 18,
+          "unit": "px",
+          "timestamp_s": 3.4667,
+          "frame_index": 104,
+          "sample_index": null,
+          "observation_type": "derived",
+          "uncertainty": "Observed candidate extrema only, in image coordinates; no stabilization, floor alignment, or physical calibration.",
+          "provenance": "automatic"
+        },
+        {
+          "measurement_key": "bar_image_x_minimum_px",
+          "value": 142,
+          "unit": "px",
+          "timestamp_s": 2.7,
+          "frame_index": 81,
+          "sample_index": null,
+          "observation_type": "image_observed",
+          "uncertainty": "Image-match candidate; not ground truth.",
+          "provenance": "automatic"
+        },
+        {
+          "measurement_key": "bar_image_y_range_px",
+          "value": 155,
+          "unit": "px",
+          "timestamp_s": 2.1,
+          "frame_index": 63,
+          "sample_index": null,
+          "observation_type": "derived",
+          "uncertainty": "Observed candidate extrema only, in image coordinates; no stabilization, floor alignment, or physical calibration.",
+          "provenance": "automatic"
+        },
+        {
+          "measurement_key": "bar_image_y_minimum_px",
+          "value": 171,
+          "unit": "px",
+          "timestamp_s": 3.4667,
+          "frame_index": 104,
+          "sample_index": null,
+          "observation_type": "image_observed",
+          "uncertainty": "Image-match candidate; not ground truth.",
+          "provenance": "automatic"
+        }
+      ],
+      "explanation": "Insufficient verified evidence: valid side view, level or rectified floor, stable camera or validated stabilization, direct bar tracking, reliable rep coverage, verified visual observation.",
+      "feedback": "The bar path is not sufficiently visible or verified. Use a fixed side camera with the plate hub in view.",
+      "uncertainty": "No source tolerance in pixels, centimeters or percentage. Shoulder landmarks cannot substitute for a measured bar. Small deviations, shaky footage and unverified qualitative classifications remain cannot assess.",
+      "missing_evidence_gates": [
+        "valid_side_view",
+        "level_or_rectified_floor",
+        "stable_camera_or_validated_stabilization",
+        "direct_bar_tracking",
+        "reliable_rep_coverage",
+        "verified_visual_observation"
+      ],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 1,
+      "rule_id": "SQ03",
+      "rule_name": "Bar alignment over midfoot",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          32
+        ],
+        "combined_pdf_pages": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          35
+        ],
+        "sections": [
+          "Figure 2-4",
+          "Figure 2-5",
+          "Figure 2-6",
+          "Loaded Human Movement",
+          "Figure 2-22"
+        ]
+      },
+      "standard": "The reference favors alignment of a heavily loaded bar above the midpoint of the shoe sole; it explicitly allows that a lighter bar may appear forward while the combined system remains balanced.",
+      "side_view_assessability": "conditional",
+      "result": "cannot_assess",
+      "evidence": [
+        {
+          "measurement_key": "bar_minus_estimated_foot_midpoint_image_x_px",
+          "value": -21.38,
+          "unit": "px",
+          "timestamp_s": 2.1333,
+          "frame_index": 64,
+          "sample_index": 32,
+          "observation_type": "derived",
+          "uncertainty": "Mixed bar image match and pose-estimated heel/foot-index midpoint, not true shoe sole midpoint. Approximate time alignment; load and facing context unknown.",
+          "provenance": "automatic"
+        }
+      ],
+      "explanation": "Insufficient verified evidence: valid side view, level or rectified floor, stable camera or validated stabilization, direct bar tracking, visible sole endpoints, reliable rep coverage, known relevant load context, verified visual observation.",
+      "feedback": "Show the feet and bar in a stable side view and provide the load context; alignment alone does not establish actual balance.",
+      "uncertainty": "If load context is unknown or light-load offset is ambiguous, report geometry without classifying. Do not infer body center of mass or force distribution from this video.",
+      "missing_evidence_gates": [
+        "valid_side_view",
+        "level_or_rectified_floor",
+        "stable_camera_or_validated_stabilization",
+        "direct_bar_tracking",
+        "visible_sole_endpoints",
+        "reliable_rep_coverage",
+        "known_relevant_load_context",
+        "verified_visual_observation"
+      ],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 1,
+      "rule_id": "SQ04",
+      "rule_name": "Diagnostic joint and torso angles",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          9,
+          11
+        ],
+        "combined_pdf_pages": [
+          12,
+          14
+        ],
+        "sections": [
+          "Figure 2-5",
+          "Loaded Human Movement: diagnostic angles"
+        ]
+      },
+      "standard": "The hip, knee and back angles describe the relationship between torso, thigh, lower leg and floor; the document defines these angles but gives no universal pass/fail values.",
+      "side_view_assessability": "measurement_only",
+      "result": "cannot_assess",
+      "evidence": [
+        {
+          "measurement_key": "knee_angle_deg",
+          "value": 103.44,
+          "unit": "degree",
+          "timestamp_s": 2.1333,
+          "frame_index": null,
+          "sample_index": 32,
+          "observation_type": "derived",
+          "uncertainty": "Derived from estimated 2D joints at requested browser seek time; not exact anatomy or a floor-calibrated measurement.",
+          "provenance": "automatic"
+        },
+        {
+          "measurement_key": "hip_angle_proxy_deg",
+          "value": 112.53,
+          "unit": "degree",
+          "timestamp_s": 2.1333,
+          "frame_index": null,
+          "sample_index": 32,
+          "observation_type": "derived",
+          "uncertainty": "Derived from estimated 2D joints at requested browser seek time; not exact anatomy or a floor-calibrated measurement.",
+          "provenance": "automatic"
+        },
+        {
+          "measurement_key": "torso_to_image_horizontal_deg",
+          "value": 72.16,
+          "unit": "degree",
+          "timestamp_s": 2.1333,
+          "frame_index": null,
+          "sample_index": 32,
+          "observation_type": "derived",
+          "uncertainty": "Derived from estimated 2D joints at requested browser seek time; not exact anatomy or a floor-calibrated measurement.",
+          "provenance": "automatic"
+        }
+      ],
+      "explanation": "The document describes this measurement but does not define a universal pass/fail cutoff.",
+      "feedback": "These estimated angles describe motion, not a pass/fail standard by themselves. Review the reference angle diagram.",
+      "uncertainty": "The shoulder–hip line does not measure spinal curvature. No universal 90-degree knee or 45-degree back-angle rule.",
+      "missing_evidence_gates": [
+        "valid_side_view",
+        "reliable_pose",
+        "level_or_rectified_floor"
+      ],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 1,
+      "rule_id": "SQ05",
+      "rule_name": "Whole-foot contact",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          22,
+          24,
+          32
+        ],
+        "combined_pdf_pages": [
+          25,
+          27,
+          35
+        ],
+        "sections": [
+          "Figure 2-13",
+          "Generating hip drive",
+          "Adding the bar"
+        ]
+      },
+      "standard": "The reference calls for flat feet at the bottom and balance across the feet during the movement.",
+      "side_view_assessability": "conditional",
+      "result": "cannot_assess",
+      "evidence": [],
+      "explanation": "Insufficient verified evidence: valid side view, visible heel and forefoot, visible ground contact, reliable rep coverage, verified visual observation.",
+      "feedback": "Keep the entire shoe and floor in view; contact on an occluded foot cannot be confirmed.",
+      "uncertainty": "A heel or toe point moving in image coordinates does not prove loss of contact. The other foot and pressure distribution may be hidden.",
+      "missing_evidence_gates": [
+        "valid_side_view",
+        "visible_heel_and_forefoot",
+        "visible_ground_contact",
+        "reliable_rep_coverage",
+        "verified_visual_observation"
+      ],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 1,
+      "rule_id": "SQ06",
+      "rule_name": "Hip drive at the start of ascent",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          1,
+          22,
+          23,
+          32,
+          35
+        ],
+        "combined_pdf_pages": [
+          4,
+          25,
+          26,
+          35,
+          38
+        ],
+        "sections": [
+          "The Squat",
+          "Generating hip drive",
+          "Figure 2-14",
+          "Adding the bar",
+          "Hip drive: common errors"
+        ]
+      },
+      "standard": "The low-bar teaching method emphasizes the hips rising from the bottom rather than being pushed forward or replacing hip drive with premature chest lift.",
+      "side_view_assessability": "conditional",
+      "result": "cannot_assess",
+      "evidence": [],
+      "explanation": "Insufficient verified evidence: valid side view, level or rectified floor, stable camera or validated stabilization, reliable pose, reliable bottom frame, reliable early ascent, low bar context, verified visual observation.",
+      "feedback": "The bottom and early ascent need clearer landmarks; this recording cannot establish hip drive.",
+      "uncertainty": "Cannot infer intention, muscle recruitment, strength or forces. There is no fixed source ratio of shoulder vs hip rise or time window.",
+      "missing_evidence_gates": [
+        "valid_side_view",
+        "level_or_rectified_floor",
+        "stable_camera_or_validated_stabilization",
+        "reliable_pose",
+        "reliable_bottom_frame",
+        "reliable_early_ascent",
+        "low_bar_context",
+        "verified_visual_observation"
+      ],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 1,
+      "rule_id": "SQ07",
+      "rule_name": "Back angle during the drive out of the bottom",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          13,
+          14,
+          22,
+          32,
+          35
+        ],
+        "combined_pdf_pages": [
+          16,
+          17,
+          25,
+          35,
+          38
+        ],
+        "sections": [
+          "Figure 2-8",
+          "Figure 2-13: unloaded teaching position",
+          "Figure 2-22",
+          "Back angle: common errors"
+        ]
+      },
+      "standard": "The torso inclination should suit bar placement and balance; abrupt excessive forward collapse or a prematurely upright torso can conflict with the low-bar method.",
+      "side_view_assessability": "conditional",
+      "result": "cannot_assess",
+      "evidence": [
+        {
+          "measurement_key": "torso_to_image_horizontal_deg",
+          "value": 72.16,
+          "unit": "degree",
+          "timestamp_s": 2.1333,
+          "frame_index": null,
+          "sample_index": 32,
+          "observation_type": "derived",
+          "uncertainty": "Derived from estimated 2D joints at requested browser seek time; not exact anatomy or a floor-calibrated measurement.",
+          "provenance": "automatic"
+        }
+      ],
+      "explanation": "Insufficient verified evidence: valid side view, level or rectified floor, stable camera or validated stabilization, reliable pose, reliable bottom frame, reliable early ascent, low bar context, verified visual observation.",
+      "feedback": "Torso angle is context-dependent; confirm squat style and capture the shoulder and hip clearly.",
+      "uncertainty": "About 45° is an illustrative unloaded teaching position, not a fixed loaded-squat threshold. Natural proportion and bar position matter; do not infer injury or spinal loading.",
+      "missing_evidence_gates": [
+        "valid_side_view",
+        "level_or_rectified_floor",
+        "stable_camera_or_validated_stabilization",
+        "reliable_pose",
+        "reliable_bottom_frame",
+        "reliable_early_ascent",
+        "low_bar_context",
+        "verified_visual_observation"
+      ],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 1,
+      "rule_id": "SQ08",
+      "rule_name": "Low-bar placement",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          13,
+          14,
+          28,
+          29,
+          30,
+          35
+        ],
+        "combined_pdf_pages": [
+          16,
+          17,
+          31,
+          32,
+          33,
+          38
+        ],
+        "sections": [
+          "Figure 2-8",
+          "Adding the bar",
+          "Figure 2-19",
+          "Bar placement: common errors"
+        ]
+      },
+      "standard": "The preferred low-bar location is immediately below the scapular spine on the posterior shoulder shelf, with the document allowing a higher position when flexibility prevents low-bar placement.",
+      "side_view_assessability": "conditional",
+      "result": "cannot_assess",
+      "evidence": [],
+      "explanation": "Insufficient verified evidence: visible bar to scapular anatomy, low bar context, verified visual observation.",
+      "feedback": "The bar-to-scapula relationship is not clear in this clip; a different camera angle or human review is needed.",
+      "uncertainty": "Shoulder keypoints alone do not locate the scapular spine. Different squat styles are not inherently unsafe. Do not classify a known non-low-bar variant as a failed low-bar rep.",
+      "missing_evidence_gates": [
+        "visible_bar_to_scapular_anatomy",
+        "low_bar_context",
+        "verified_visual_observation"
+      ],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 1,
+      "rule_id": "SQ09",
+      "rule_name": "Knees track in the direction of the feet",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          14,
+          21,
+          22,
+          32,
+          33,
+          35
+        ],
+        "combined_pdf_pages": [
+          17,
+          24,
+          25,
+          35,
+          36,
+          38
+        ],
+        "sections": [
+          "Generating hip drive",
+          "Figure 2-13",
+          "Adding the bar",
+          "Knee position: common errors"
+        ]
+      },
+      "standard": "The reference describes the knees moving outward in alignment with the foot direction.",
+      "side_view_assessability": "not_reliably_assessable",
+      "result": "cannot_assess",
+      "evidence": [],
+      "explanation": "Required view, anatomical detail or measurement is not supported by this pipeline.",
+      "feedback": "A front or suitable oblique view is needed to assess knee-to-foot alignment; the side projection hides lateral motion.",
+      "uncertainty": "Do not diagnose knee valgus or alignment from left/right overlap or a side-view knee angle.",
+      "missing_evidence_gates": [],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 1,
+      "rule_id": "SQ10",
+      "rule_name": "Stance width",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          14,
+          19,
+          20,
+          21,
+          32,
+          35
+        ],
+        "combined_pdf_pages": [
+          17,
+          22,
+          23,
+          24,
+          35,
+          38
+        ],
+        "sections": [
+          "Generating hip drive",
+          "Figure 2-12",
+          "Adding the bar",
+          "Stance: common errors"
+        ]
+      },
+      "standard": "The document proposes an approximately shoulder-width heel spacing for its teaching stance.",
+      "side_view_assessability": "not_reliably_assessable",
+      "result": "cannot_assess",
+      "evidence": [],
+      "explanation": "Required view, anatomical detail or measurement is not supported by this pipeline.",
+      "feedback": "Use a view that shows both heels and shoulders if checking stance width.",
+      "uncertainty": "Side projection hides true transverse separation; shoulder-width is approximate, not an exact numerical ratio.",
+      "missing_evidence_gates": [],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 1,
+      "rule_id": "SQ11",
+      "rule_name": "Toe turnout",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          14,
+          19,
+          20,
+          21,
+          32,
+          35
+        ],
+        "combined_pdf_pages": [
+          17,
+          22,
+          23,
+          24,
+          35,
+          38
+        ],
+        "sections": [
+          "Generating hip drive",
+          "Figure 2-12",
+          "Adding the bar",
+          "Stance: common errors"
+        ]
+      },
+      "standard": "The suggested teaching stance places the toes outward by approximately 30 degrees.",
+      "side_view_assessability": "not_reliably_assessable",
+      "result": "cannot_assess",
+      "evidence": [],
+      "explanation": "Required view, anatomical detail or measurement is not supported by this pipeline.",
+      "feedback": "The toe rotation angle needs a view showing both feet in the ground plane.",
+      "uncertainty": "The source gives an approximate teaching cue, not an exact allowed range. A 2D side-view foot segment does not provide toe rotation in the floor plane.",
+      "missing_evidence_gates": [],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 1,
+      "rule_id": "SQ12",
+      "rule_name": "Knee position relative to toes",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          14,
+          17,
+          22
+        ],
+        "combined_pdf_pages": [
+          17,
+          20,
+          25
+        ],
+        "sections": [
+          "Loaded Human Movement",
+          "Figure 2-13: unloaded bottom teaching position"
+        ]
+      },
+      "standard": "The reference illustration describes knees slightly ahead of the toes at the teaching bottom position and discusses different forward travel across squat styles.",
+      "side_view_assessability": "measurement_only",
+      "result": "cannot_assess",
+      "evidence": [
+        {
+          "measurement_key": "knee_minus_pose_foot_index_image_x_px",
+          "value": -14.81,
+          "unit": "px",
+          "timestamp_s": 2.1333,
+          "frame_index": null,
+          "sample_index": 32,
+          "observation_type": "derived",
+          "uncertainty": "Derived from estimated 2D joints at requested browser seek time; not exact anatomy or a floor-calibrated measurement.",
+          "provenance": "automatic"
+        }
+      ],
+      "explanation": "The document describes this measurement but does not define a universal pass/fail cutoff.",
+      "feedback": "The observed offset is descriptive. The document does not establish a universal acceptable distance beyond the toes.",
+      "uncertainty": "Never enforce knees-behind-toes as a document rule; proportions and style affect the geometry.",
+      "missing_evidence_gates": [
+        "valid_side_view",
+        "reliable_pose",
+        "visible_heel_and_forefoot",
+        "level_or_rectified_floor"
+      ],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 1,
+      "rule_id": "SQ13",
+      "rule_name": "Eye gaze and head position",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          22,
+          23,
+          24,
+          25,
+          26,
+          32,
+          35
+        ],
+        "combined_pdf_pages": [
+          25,
+          26,
+          27,
+          28,
+          29,
+          35,
+          38
+        ],
+        "sections": [
+          "Generating hip drive",
+          "Figures 2-15 and 2-16",
+          "Adding the bar",
+          "Eye gaze: common errors"
+        ]
+      },
+      "standard": "The low-bar teaching method uses a downward visual reference and avoids looking upward at the ceiling.",
+      "side_view_assessability": "not_reliably_assessable",
+      "result": "cannot_assess",
+      "evidence": [],
+      "explanation": "Required view, anatomical detail or measurement is not supported by this pipeline.",
+      "feedback": "Head orientation may be visible, but the actual direction and distance of eye gaze cannot be confirmed from the pose skeleton.",
+      "uncertainty": "Do not equate a nose or ear landmark with eye gaze or diagnose neck position.",
+      "missing_evidence_gates": [],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 1,
+      "rule_id": "SQ14",
+      "rule_name": "Lumbar and thoracic rigidity",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          4,
+          11,
+          29,
+          30,
+          32
+        ],
+        "combined_pdf_pages": [
+          7,
+          14,
+          32,
+          33,
+          35
+        ],
+        "sections": [
+          "The Squat: trunk stabilization",
+          "Loaded Human Movement",
+          "Adding the bar",
+          "Figure 2-22"
+        ]
+      },
+      "standard": "The reference describes a stable trunk with maintained lumbar and thoracic extension during the lift.",
+      "side_view_assessability": "not_reliably_assessable",
+      "result": "cannot_assess",
+      "evidence": [],
+      "explanation": "Required view, anatomical detail or measurement is not supported by this pipeline.",
+      "feedback": "The shoulder-to-hip measurement describes overall torso inclination only; detailed spinal posture needs additional evidence.",
+      "uncertainty": "No claim about spinal curvature, muscle tension, safety, injury risk or individual fitness suitability from generic shoulder/hip landmarks.",
+      "missing_evidence_gates": [],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 1,
+      "rule_id": "SQ15",
+      "rule_name": "Turnaround from descent to ascent",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          3,
+          16,
+          32
+        ],
+        "combined_pdf_pages": [
+          6,
+          19,
+          35
+        ],
+        "sections": [
+          "Stretch-shortening cycle",
+          "Figure 2-9 discussion",
+          "Adding the bar: teaching reps"
+        ]
+      },
+      "standard": "The source teaching sequence transitions directly from descent to ascent and describes a rebound at the bottom.",
+      "side_view_assessability": "measurement_only",
+      "result": "cannot_assess",
+      "evidence": [
+        {
+          "measurement_key": "candidate_rep_duration_s",
+          "value": 3,
+          "unit": "s",
+          "timestamp_s": 3.4667,
+          "frame_index": null,
+          "sample_index": 52,
+          "observation_type": "derived",
+          "uncertainty": "Estimated cycle duration, not measured bottom dwell.",
+          "provenance": "automatic"
+        }
+      ],
+      "explanation": "The document describes this measurement but does not define a universal pass/fail cutoff.",
+      "feedback": "Report any visible pause or smooth turnaround as an observation; no numeric dwell threshold is specified and a paused variant can be intentional.",
+      "uncertainty": "No inference about stretch reflex, stored energy or muscular performance from video timing.",
+      "missing_evidence_gates": [
+        "valid_side_view",
+        "reliable_bottom_frame",
+        "reliable_descent_and_ascent",
+        "known_video_timing"
+      ],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 1,
+      "rule_id": "SQ18",
+      "rule_name": "Bracing and muscle activation",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          1,
+          3,
+          4,
+          16,
+          18,
+          23,
+          32
+        ],
+        "combined_pdf_pages": [
+          4,
+          6,
+          7,
+          19,
+          21,
+          26,
+          35
+        ],
+        "sections": [
+          "The Squat",
+          "Stretch-shortening cycle",
+          "Generating hip drive",
+          "Adding the bar"
+        ]
+      },
+      "standard": "The reference describes coordinated hip extension, trunk stabilization and breath holding during its teaching sequence.",
+      "side_view_assessability": "not_reliably_assessable",
+      "result": "cannot_assess",
+      "evidence": [],
+      "explanation": "Required view, anatomical detail or measurement is not supported by this pipeline.",
+      "feedback": "Internal muscle activation, bracing pressure, breathing and joint forces cannot be verified from the video alone.",
+      "uncertainty": "Do not claim muscle recruitment, ligament loading, breath holding, injury prevention, or medical safety from pose geometry.",
+      "missing_evidence_gates": [],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 2,
+      "rule_id": "SQ01",
+      "rule_name": "Squat depth below parallel",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          2,
+          15,
+          17,
+          33,
+          35
+        ],
+        "combined_pdf_pages": [
+          5,
+          18,
+          20,
+          36,
+          38
+        ],
+        "sections": [
+          "Figure 2-1: profile depth landmarks",
+          "Squat Depth – Safety and Importance",
+          "Figure 2-10",
+          "The Important Things You’re Going to Do Wrong: Depth"
+        ]
+      },
+      "standard": "The hip-crease landmark must descend lower than the upper edge of the patella at the bottom of the squat. Equality is not below parallel.",
+      "side_view_assessability": "conditional",
+      "result": "cannot_assess",
+      "evidence": [
+        {
+          "measurement_key": "hip_knee_center_delta_px",
+          "value": -25.74,
+          "unit": "px",
+          "timestamp_s": 6.1333,
+          "frame_index": null,
+          "sample_index": 92,
+          "observation_type": "derived",
+          "uncertainty": "Derived from estimated 2D joints at requested browser seek time; not exact anatomy or a floor-calibrated measurement.",
+          "provenance": "automatic"
+        }
+      ],
+      "explanation": "Insufficient verified evidence: valid side view, level or rectified floor, reliable bottom frame, anatomical depth landmarks or validated proxy, usable error bound.",
+      "feedback": "Record a clear side view with the hip crease and kneecap visible, or have a qualified reviewer confirm the landmarks.",
+      "uncertainty": "Pose-estimated hip and knee centers are not the exact source landmarks. Model visibility is not a pixel error bound. Do not use joint-center sign alone to assert compliance.",
+      "missing_evidence_gates": [
+        "valid_side_view",
+        "level_or_rectified_floor",
+        "reliable_bottom_frame",
+        "anatomical_depth_landmarks_or_validated_proxy",
+        "usable_error_bound"
+      ],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 2,
+      "rule_id": "SQ02",
+      "rule_name": "Vertical bar path",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          6,
+          7,
+          11
+        ],
+        "combined_pdf_pages": [
+          9,
+          10,
+          14
+        ],
+        "sections": [
+          "Loaded Human Movement",
+          "Figure 2-3",
+          "Bar alignment through the range of motion"
+        ]
+      },
+      "standard": "The reference favors a vertically traveling bar with minimal horizontal movement. It does not specify an allowable drift distance.",
+      "side_view_assessability": "conditional",
+      "result": "cannot_assess",
+      "evidence": [
+        {
+          "measurement_key": "bar_candidate_coverage",
+          "value": 1,
+          "unit": "ratio",
+          "timestamp_s": 4.5333,
+          "frame_index": null,
+          "sample_index": null,
+          "observation_type": "derived",
+          "uncertainty": "Fraction of decoded frame points present in candidate rep; coverage is not tracking accuracy.",
+          "provenance": "automatic"
+        },
+        {
+          "measurement_key": "bar_image_x_range_px",
+          "value": 17,
+          "unit": "px",
+          "timestamp_s": 7.5,
+          "frame_index": 225,
+          "sample_index": null,
+          "observation_type": "derived",
+          "uncertainty": "Observed candidate extrema only, in image coordinates; no stabilization, floor alignment, or physical calibration.",
+          "provenance": "automatic"
+        },
+        {
+          "measurement_key": "bar_image_x_minimum_px",
+          "value": 144,
+          "unit": "px",
+          "timestamp_s": 5.5667,
+          "frame_index": 167,
+          "sample_index": null,
+          "observation_type": "image_observed",
+          "uncertainty": "Image-match candidate; not ground truth.",
+          "provenance": "automatic"
+        },
+        {
+          "measurement_key": "bar_image_y_range_px",
+          "value": 153,
+          "unit": "px",
+          "timestamp_s": 6.2333,
+          "frame_index": 187,
+          "sample_index": null,
+          "observation_type": "derived",
+          "uncertainty": "Observed candidate extrema only, in image coordinates; no stabilization, floor alignment, or physical calibration.",
+          "provenance": "automatic"
+        },
+        {
+          "measurement_key": "bar_image_y_minimum_px",
+          "value": 177,
+          "unit": "px",
+          "timestamp_s": 7.5333,
+          "frame_index": 226,
+          "sample_index": null,
+          "observation_type": "image_observed",
+          "uncertainty": "Image-match candidate; not ground truth.",
+          "provenance": "automatic"
+        }
+      ],
+      "explanation": "Insufficient verified evidence: valid side view, level or rectified floor, stable camera or validated stabilization, direct bar tracking, reliable rep coverage, verified visual observation.",
+      "feedback": "The bar path is not sufficiently visible or verified. Use a fixed side camera with the plate hub in view.",
+      "uncertainty": "No source tolerance in pixels, centimeters or percentage. Shoulder landmarks cannot substitute for a measured bar. Small deviations, shaky footage and unverified qualitative classifications remain cannot assess.",
+      "missing_evidence_gates": [
+        "valid_side_view",
+        "level_or_rectified_floor",
+        "stable_camera_or_validated_stabilization",
+        "direct_bar_tracking",
+        "reliable_rep_coverage",
+        "verified_visual_observation"
+      ],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 2,
+      "rule_id": "SQ03",
+      "rule_name": "Bar alignment over midfoot",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          32
+        ],
+        "combined_pdf_pages": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          35
+        ],
+        "sections": [
+          "Figure 2-4",
+          "Figure 2-5",
+          "Figure 2-6",
+          "Loaded Human Movement",
+          "Figure 2-22"
+        ]
+      },
+      "standard": "The reference favors alignment of a heavily loaded bar above the midpoint of the shoe sole; it explicitly allows that a lighter bar may appear forward while the combined system remains balanced.",
+      "side_view_assessability": "conditional",
+      "result": "cannot_assess",
+      "evidence": [
+        {
+          "measurement_key": "bar_minus_estimated_foot_midpoint_image_x_px",
+          "value": -17.08,
+          "unit": "px",
+          "timestamp_s": 6.1333,
+          "frame_index": 184,
+          "sample_index": 92,
+          "observation_type": "derived",
+          "uncertainty": "Mixed bar image match and pose-estimated heel/foot-index midpoint, not true shoe sole midpoint. Approximate time alignment; load and facing context unknown.",
+          "provenance": "automatic"
+        }
+      ],
+      "explanation": "Insufficient verified evidence: valid side view, level or rectified floor, stable camera or validated stabilization, direct bar tracking, visible sole endpoints, reliable rep coverage, known relevant load context, verified visual observation.",
+      "feedback": "Show the feet and bar in a stable side view and provide the load context; alignment alone does not establish actual balance.",
+      "uncertainty": "If load context is unknown or light-load offset is ambiguous, report geometry without classifying. Do not infer body center of mass or force distribution from this video.",
+      "missing_evidence_gates": [
+        "valid_side_view",
+        "level_or_rectified_floor",
+        "stable_camera_or_validated_stabilization",
+        "direct_bar_tracking",
+        "visible_sole_endpoints",
+        "reliable_rep_coverage",
+        "known_relevant_load_context",
+        "verified_visual_observation"
+      ],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 2,
+      "rule_id": "SQ04",
+      "rule_name": "Diagnostic joint and torso angles",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          9,
+          11
+        ],
+        "combined_pdf_pages": [
+          12,
+          14
+        ],
+        "sections": [
+          "Figure 2-5",
+          "Loaded Human Movement: diagnostic angles"
+        ]
+      },
+      "standard": "The hip, knee and back angles describe the relationship between torso, thigh, lower leg and floor; the document defines these angles but gives no universal pass/fail values.",
+      "side_view_assessability": "measurement_only",
+      "result": "cannot_assess",
+      "evidence": [
+        {
+          "measurement_key": "knee_angle_deg",
+          "value": 126.72,
+          "unit": "degree",
+          "timestamp_s": 6.1333,
+          "frame_index": null,
+          "sample_index": 92,
+          "observation_type": "derived",
+          "uncertainty": "Derived from estimated 2D joints at requested browser seek time; not exact anatomy or a floor-calibrated measurement.",
+          "provenance": "automatic"
+        },
+        {
+          "measurement_key": "hip_angle_proxy_deg",
+          "value": 124.18,
+          "unit": "degree",
+          "timestamp_s": 6.1333,
+          "frame_index": null,
+          "sample_index": 92,
+          "observation_type": "derived",
+          "uncertainty": "Derived from estimated 2D joints at requested browser seek time; not exact anatomy or a floor-calibrated measurement.",
+          "provenance": "automatic"
+        },
+        {
+          "measurement_key": "torso_to_image_horizontal_deg",
+          "value": 68.57,
+          "unit": "degree",
+          "timestamp_s": 6.1333,
+          "frame_index": null,
+          "sample_index": 92,
+          "observation_type": "derived",
+          "uncertainty": "Derived from estimated 2D joints at requested browser seek time; not exact anatomy or a floor-calibrated measurement.",
+          "provenance": "automatic"
+        }
+      ],
+      "explanation": "The document describes this measurement but does not define a universal pass/fail cutoff.",
+      "feedback": "These estimated angles describe motion, not a pass/fail standard by themselves. Review the reference angle diagram.",
+      "uncertainty": "The shoulder–hip line does not measure spinal curvature. No universal 90-degree knee or 45-degree back-angle rule.",
+      "missing_evidence_gates": [
+        "valid_side_view",
+        "reliable_pose",
+        "level_or_rectified_floor"
+      ],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 2,
+      "rule_id": "SQ05",
+      "rule_name": "Whole-foot contact",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          22,
+          24,
+          32
+        ],
+        "combined_pdf_pages": [
+          25,
+          27,
+          35
+        ],
+        "sections": [
+          "Figure 2-13",
+          "Generating hip drive",
+          "Adding the bar"
+        ]
+      },
+      "standard": "The reference calls for flat feet at the bottom and balance across the feet during the movement.",
+      "side_view_assessability": "conditional",
+      "result": "cannot_assess",
+      "evidence": [],
+      "explanation": "Insufficient verified evidence: valid side view, visible heel and forefoot, visible ground contact, reliable rep coverage, verified visual observation.",
+      "feedback": "Keep the entire shoe and floor in view; contact on an occluded foot cannot be confirmed.",
+      "uncertainty": "A heel or toe point moving in image coordinates does not prove loss of contact. The other foot and pressure distribution may be hidden.",
+      "missing_evidence_gates": [
+        "valid_side_view",
+        "visible_heel_and_forefoot",
+        "visible_ground_contact",
+        "reliable_rep_coverage",
+        "verified_visual_observation"
+      ],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 2,
+      "rule_id": "SQ06",
+      "rule_name": "Hip drive at the start of ascent",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          1,
+          22,
+          23,
+          32,
+          35
+        ],
+        "combined_pdf_pages": [
+          4,
+          25,
+          26,
+          35,
+          38
+        ],
+        "sections": [
+          "The Squat",
+          "Generating hip drive",
+          "Figure 2-14",
+          "Adding the bar",
+          "Hip drive: common errors"
+        ]
+      },
+      "standard": "The low-bar teaching method emphasizes the hips rising from the bottom rather than being pushed forward or replacing hip drive with premature chest lift.",
+      "side_view_assessability": "conditional",
+      "result": "cannot_assess",
+      "evidence": [],
+      "explanation": "Insufficient verified evidence: valid side view, level or rectified floor, stable camera or validated stabilization, reliable pose, reliable bottom frame, reliable early ascent, low bar context, verified visual observation.",
+      "feedback": "The bottom and early ascent need clearer landmarks; this recording cannot establish hip drive.",
+      "uncertainty": "Cannot infer intention, muscle recruitment, strength or forces. There is no fixed source ratio of shoulder vs hip rise or time window.",
+      "missing_evidence_gates": [
+        "valid_side_view",
+        "level_or_rectified_floor",
+        "stable_camera_or_validated_stabilization",
+        "reliable_pose",
+        "reliable_bottom_frame",
+        "reliable_early_ascent",
+        "low_bar_context",
+        "verified_visual_observation"
+      ],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 2,
+      "rule_id": "SQ07",
+      "rule_name": "Back angle during the drive out of the bottom",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          13,
+          14,
+          22,
+          32,
+          35
+        ],
+        "combined_pdf_pages": [
+          16,
+          17,
+          25,
+          35,
+          38
+        ],
+        "sections": [
+          "Figure 2-8",
+          "Figure 2-13: unloaded teaching position",
+          "Figure 2-22",
+          "Back angle: common errors"
+        ]
+      },
+      "standard": "The torso inclination should suit bar placement and balance; abrupt excessive forward collapse or a prematurely upright torso can conflict with the low-bar method.",
+      "side_view_assessability": "conditional",
+      "result": "cannot_assess",
+      "evidence": [
+        {
+          "measurement_key": "torso_to_image_horizontal_deg",
+          "value": 68.57,
+          "unit": "degree",
+          "timestamp_s": 6.1333,
+          "frame_index": null,
+          "sample_index": 92,
+          "observation_type": "derived",
+          "uncertainty": "Derived from estimated 2D joints at requested browser seek time; not exact anatomy or a floor-calibrated measurement.",
+          "provenance": "automatic"
+        }
+      ],
+      "explanation": "Insufficient verified evidence: valid side view, level or rectified floor, stable camera or validated stabilization, reliable pose, reliable bottom frame, reliable early ascent, low bar context, verified visual observation.",
+      "feedback": "Torso angle is context-dependent; confirm squat style and capture the shoulder and hip clearly.",
+      "uncertainty": "About 45° is an illustrative unloaded teaching position, not a fixed loaded-squat threshold. Natural proportion and bar position matter; do not infer injury or spinal loading.",
+      "missing_evidence_gates": [
+        "valid_side_view",
+        "level_or_rectified_floor",
+        "stable_camera_or_validated_stabilization",
+        "reliable_pose",
+        "reliable_bottom_frame",
+        "reliable_early_ascent",
+        "low_bar_context",
+        "verified_visual_observation"
+      ],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 2,
+      "rule_id": "SQ08",
+      "rule_name": "Low-bar placement",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          13,
+          14,
+          28,
+          29,
+          30,
+          35
+        ],
+        "combined_pdf_pages": [
+          16,
+          17,
+          31,
+          32,
+          33,
+          38
+        ],
+        "sections": [
+          "Figure 2-8",
+          "Adding the bar",
+          "Figure 2-19",
+          "Bar placement: common errors"
+        ]
+      },
+      "standard": "The preferred low-bar location is immediately below the scapular spine on the posterior shoulder shelf, with the document allowing a higher position when flexibility prevents low-bar placement.",
+      "side_view_assessability": "conditional",
+      "result": "cannot_assess",
+      "evidence": [],
+      "explanation": "Insufficient verified evidence: visible bar to scapular anatomy, low bar context, verified visual observation.",
+      "feedback": "The bar-to-scapula relationship is not clear in this clip; a different camera angle or human review is needed.",
+      "uncertainty": "Shoulder keypoints alone do not locate the scapular spine. Different squat styles are not inherently unsafe. Do not classify a known non-low-bar variant as a failed low-bar rep.",
+      "missing_evidence_gates": [
+        "visible_bar_to_scapular_anatomy",
+        "low_bar_context",
+        "verified_visual_observation"
+      ],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 2,
+      "rule_id": "SQ09",
+      "rule_name": "Knees track in the direction of the feet",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          14,
+          21,
+          22,
+          32,
+          33,
+          35
+        ],
+        "combined_pdf_pages": [
+          17,
+          24,
+          25,
+          35,
+          36,
+          38
+        ],
+        "sections": [
+          "Generating hip drive",
+          "Figure 2-13",
+          "Adding the bar",
+          "Knee position: common errors"
+        ]
+      },
+      "standard": "The reference describes the knees moving outward in alignment with the foot direction.",
+      "side_view_assessability": "not_reliably_assessable",
+      "result": "cannot_assess",
+      "evidence": [],
+      "explanation": "Required view, anatomical detail or measurement is not supported by this pipeline.",
+      "feedback": "A front or suitable oblique view is needed to assess knee-to-foot alignment; the side projection hides lateral motion.",
+      "uncertainty": "Do not diagnose knee valgus or alignment from left/right overlap or a side-view knee angle.",
+      "missing_evidence_gates": [],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 2,
+      "rule_id": "SQ10",
+      "rule_name": "Stance width",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          14,
+          19,
+          20,
+          21,
+          32,
+          35
+        ],
+        "combined_pdf_pages": [
+          17,
+          22,
+          23,
+          24,
+          35,
+          38
+        ],
+        "sections": [
+          "Generating hip drive",
+          "Figure 2-12",
+          "Adding the bar",
+          "Stance: common errors"
+        ]
+      },
+      "standard": "The document proposes an approximately shoulder-width heel spacing for its teaching stance.",
+      "side_view_assessability": "not_reliably_assessable",
+      "result": "cannot_assess",
+      "evidence": [],
+      "explanation": "Required view, anatomical detail or measurement is not supported by this pipeline.",
+      "feedback": "Use a view that shows both heels and shoulders if checking stance width.",
+      "uncertainty": "Side projection hides true transverse separation; shoulder-width is approximate, not an exact numerical ratio.",
+      "missing_evidence_gates": [],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 2,
+      "rule_id": "SQ11",
+      "rule_name": "Toe turnout",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          14,
+          19,
+          20,
+          21,
+          32,
+          35
+        ],
+        "combined_pdf_pages": [
+          17,
+          22,
+          23,
+          24,
+          35,
+          38
+        ],
+        "sections": [
+          "Generating hip drive",
+          "Figure 2-12",
+          "Adding the bar",
+          "Stance: common errors"
+        ]
+      },
+      "standard": "The suggested teaching stance places the toes outward by approximately 30 degrees.",
+      "side_view_assessability": "not_reliably_assessable",
+      "result": "cannot_assess",
+      "evidence": [],
+      "explanation": "Required view, anatomical detail or measurement is not supported by this pipeline.",
+      "feedback": "The toe rotation angle needs a view showing both feet in the ground plane.",
+      "uncertainty": "The source gives an approximate teaching cue, not an exact allowed range. A 2D side-view foot segment does not provide toe rotation in the floor plane.",
+      "missing_evidence_gates": [],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 2,
+      "rule_id": "SQ12",
+      "rule_name": "Knee position relative to toes",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          14,
+          17,
+          22
+        ],
+        "combined_pdf_pages": [
+          17,
+          20,
+          25
+        ],
+        "sections": [
+          "Loaded Human Movement",
+          "Figure 2-13: unloaded bottom teaching position"
+        ]
+      },
+      "standard": "The reference illustration describes knees slightly ahead of the toes at the teaching bottom position and discusses different forward travel across squat styles.",
+      "side_view_assessability": "measurement_only",
+      "result": "cannot_assess",
+      "evidence": [
+        {
+          "measurement_key": "knee_minus_pose_foot_index_image_x_px",
+          "value": -8.19,
+          "unit": "px",
+          "timestamp_s": 6.1333,
+          "frame_index": null,
+          "sample_index": 92,
+          "observation_type": "derived",
+          "uncertainty": "Derived from estimated 2D joints at requested browser seek time; not exact anatomy or a floor-calibrated measurement.",
+          "provenance": "automatic"
+        }
+      ],
+      "explanation": "The document describes this measurement but does not define a universal pass/fail cutoff.",
+      "feedback": "The observed offset is descriptive. The document does not establish a universal acceptable distance beyond the toes.",
+      "uncertainty": "Never enforce knees-behind-toes as a document rule; proportions and style affect the geometry.",
+      "missing_evidence_gates": [
+        "valid_side_view",
+        "reliable_pose",
+        "visible_heel_and_forefoot",
+        "level_or_rectified_floor"
+      ],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 2,
+      "rule_id": "SQ13",
+      "rule_name": "Eye gaze and head position",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          22,
+          23,
+          24,
+          25,
+          26,
+          32,
+          35
+        ],
+        "combined_pdf_pages": [
+          25,
+          26,
+          27,
+          28,
+          29,
+          35,
+          38
+        ],
+        "sections": [
+          "Generating hip drive",
+          "Figures 2-15 and 2-16",
+          "Adding the bar",
+          "Eye gaze: common errors"
+        ]
+      },
+      "standard": "The low-bar teaching method uses a downward visual reference and avoids looking upward at the ceiling.",
+      "side_view_assessability": "not_reliably_assessable",
+      "result": "cannot_assess",
+      "evidence": [],
+      "explanation": "Required view, anatomical detail or measurement is not supported by this pipeline.",
+      "feedback": "Head orientation may be visible, but the actual direction and distance of eye gaze cannot be confirmed from the pose skeleton.",
+      "uncertainty": "Do not equate a nose or ear landmark with eye gaze or diagnose neck position.",
+      "missing_evidence_gates": [],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 2,
+      "rule_id": "SQ14",
+      "rule_name": "Lumbar and thoracic rigidity",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          4,
+          11,
+          29,
+          30,
+          32
+        ],
+        "combined_pdf_pages": [
+          7,
+          14,
+          32,
+          33,
+          35
+        ],
+        "sections": [
+          "The Squat: trunk stabilization",
+          "Loaded Human Movement",
+          "Adding the bar",
+          "Figure 2-22"
+        ]
+      },
+      "standard": "The reference describes a stable trunk with maintained lumbar and thoracic extension during the lift.",
+      "side_view_assessability": "not_reliably_assessable",
+      "result": "cannot_assess",
+      "evidence": [],
+      "explanation": "Required view, anatomical detail or measurement is not supported by this pipeline.",
+      "feedback": "The shoulder-to-hip measurement describes overall torso inclination only; detailed spinal posture needs additional evidence.",
+      "uncertainty": "No claim about spinal curvature, muscle tension, safety, injury risk or individual fitness suitability from generic shoulder/hip landmarks.",
+      "missing_evidence_gates": [],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 2,
+      "rule_id": "SQ15",
+      "rule_name": "Turnaround from descent to ascent",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          3,
+          16,
+          32
+        ],
+        "combined_pdf_pages": [
+          6,
+          19,
+          35
+        ],
+        "sections": [
+          "Stretch-shortening cycle",
+          "Figure 2-9 discussion",
+          "Adding the bar: teaching reps"
+        ]
+      },
+      "standard": "The source teaching sequence transitions directly from descent to ascent and describes a rebound at the bottom.",
+      "side_view_assessability": "measurement_only",
+      "result": "cannot_assess",
+      "evidence": [
+        {
+          "measurement_key": "candidate_rep_duration_s",
+          "value": 3,
+          "unit": "s",
+          "timestamp_s": 7.5333,
+          "frame_index": null,
+          "sample_index": 113,
+          "observation_type": "derived",
+          "uncertainty": "Estimated cycle duration, not measured bottom dwell.",
+          "provenance": "automatic"
+        }
+      ],
+      "explanation": "The document describes this measurement but does not define a universal pass/fail cutoff.",
+      "feedback": "Report any visible pause or smooth turnaround as an observation; no numeric dwell threshold is specified and a paused variant can be intentional.",
+      "uncertainty": "No inference about stretch reflex, stored energy or muscular performance from video timing.",
+      "missing_evidence_gates": [
+        "valid_side_view",
+        "reliable_bottom_frame",
+        "reliable_descent_and_ascent",
+        "known_video_timing"
+      ],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": 2,
+      "rule_id": "SQ18",
+      "rule_name": "Bracing and muscle activation",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          1,
+          3,
+          4,
+          16,
+          18,
+          23,
+          32
+        ],
+        "combined_pdf_pages": [
+          4,
+          6,
+          7,
+          19,
+          21,
+          26,
+          35
+        ],
+        "sections": [
+          "The Squat",
+          "Stretch-shortening cycle",
+          "Generating hip drive",
+          "Adding the bar"
+        ]
+      },
+      "standard": "The reference describes coordinated hip extension, trunk stabilization and breath holding during its teaching sequence.",
+      "side_view_assessability": "not_reliably_assessable",
+      "result": "cannot_assess",
+      "evidence": [],
+      "explanation": "Required view, anatomical detail or measurement is not supported by this pipeline.",
+      "feedback": "Internal muscle activation, bracing pressure, breathing and joint forces cannot be verified from the video alone.",
+      "uncertainty": "Do not claim muscle recruitment, ligament loading, breath holding, injury prevention, or medical safety from pose geometry.",
+      "missing_evidence_gates": [],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": null,
+      "rule_id": "SQ16",
+      "rule_name": "Grip and wrist setup",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          27,
+          28,
+          29
+        ],
+        "combined_pdf_pages": [
+          30,
+          31,
+          32
+        ],
+        "sections": [
+          "Adding the bar",
+          "Figures 2-17 and 2-18"
+        ]
+      },
+      "standard": "The reference uses an even grip adjusted to shoulder flexibility, with straight wrists and the bar supported by the back.",
+      "side_view_assessability": "not_reliably_assessable",
+      "result": "cannot_assess",
+      "evidence": [],
+      "explanation": "Required view, anatomical detail or measurement is not supported by this pipeline.",
+      "feedback": "Grip symmetry, thumb position and wrist alignment need clear views of both hands and the bar.",
+      "uncertainty": "Cannot infer flexibility, muscle support or pressure on the wrists. Report as set-level setup, not a per-rep failure.",
+      "missing_evidence_gates": [],
+      "review_provenance": "automatic"
+    },
+    {
+      "rep_id": null,
+      "rule_id": "SQ17",
+      "rule_name": "Rack height and unrack/rerack procedure",
+      "skill_version": "1.0.0",
+      "source": {
+        "reference_pages": [
+          26,
+          27,
+          30,
+          31,
+          32,
+          33,
+          35
+        ],
+        "combined_pdf_pages": [
+          29,
+          30,
+          33,
+          34,
+          35,
+          36,
+          38
+        ],
+        "sections": [
+          "Adding the bar",
+          "Figures 2-20 and 2-21",
+          "Rack height: common errors"
+        ]
+      },
+      "standard": "The document specifies a rack around mid-sternum height and describes receiving the bar with both feet under it, stepping back to unrack and returning forward to rerack.",
+      "side_view_assessability": "not_reliably_assessable",
+      "result": "cannot_assess",
+      "evidence": [],
+      "explanation": "Required view, anatomical detail or measurement is not supported by this pipeline.",
+      "feedback": "A rep-only side recording may omit the setup and return to the rack. This prototype does not assess rack procedure.",
+      "uncertainty": "Set-level criterion; do not assume the procedure occurred when it is off-screen.",
+      "missing_evidence_gates": [],
+      "review_provenance": "automatic"
+    }
+  ],
+  "bar_tracking_error": null
+}

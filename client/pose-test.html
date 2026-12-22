@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SquatLens AI - Pose Test</title>
+</head>
+
+<body>
+  <h1>MediaPipe Pose Detection Test</h1>
+
+  <p id="status">Initializing model...</p>
+
+  <input type="file" id="file" accept="video/mp4,video/webm">
+
+  <button id="detect" disabled>
+    Detect Current Frame
+  </button>
+
+  <hr>
+
+  <video id="video" controls width="320"></video>
+
+  <canvas id="canvas"></canvas>
+
+  <script type="module">
+
+    import {
+      FilesetResolver,
+      PoseLandmarker
+    } from "@mediapipe/tasks-vision";
+
+    const status = document.getElementById("status");
+    const video = document.getElementById("video");
+    const canvas = document.getElementById("canvas");
+    const button = document.getElementById("detect");
+
+    let detector;
+    let videoUrl;
+
+    try {
+
+      const vision =
+        await FilesetResolver.forVisionTasks("/wasm");
+
+      detector = await PoseLandmarker.createFromOptions(
+        vision,
+        {
+          baseOptions: {
+            modelAssetPath:
+              "/models/pose_landmarker_lite.task",
+            delegate: "CPU"
+          },
+
+          runningMode: "IMAGE",
+          numPoses: 2
+        }
+      );
+
+      status.textContent =
+        "MediaPipe initialized successfully!";
+
+      button.disabled = false;
+
+    } catch (error) {
+
+      status.textContent = String(error);
+      console.error(error);
+
+    }
+
+    document.getElementById("file").onchange = (event) => {
+
+      const file = event.target.files[0];
+
+      if (!file) return;
+
+      if (videoUrl) {
+        URL.revokeObjectURL(videoUrl);
+      }
+
+      videoUrl = URL.createObjectURL(file);
+      video.src = videoUrl;
+
+    };
+
+    button.onclick = () => {
+
+      if (!detector || video.readyState < 2) {
+        status.textContent = "Select a valid video first.";
+        return;
+      }
+
+      try {
+
+        video.pause();
+
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+
+        const ctx = canvas.getContext("2d");
+
+        ctx.drawImage(video, 0, 0);
+
+        const result = detector.detect(canvas);
+
+        if (result.landmarks.length !== 1) {
+
+          status.textContent =
+            `Cannot assess: ${result.landmarks.length} poses detected`;
+
+          return;
+        }
+
+        const landmarks = result.landmarks[0];
+
+        for (const point of landmarks) {
+
+          if (
+            (point.visibility ?? 0) < 0.5 ||
+            point.x < 0 || point.x >= 1 ||
+            point.y < 0 || point.y >= 1
+          ) continue;
+
+          ctx.beginPath();
+
+          ctx.arc(
+            point.x * canvas.width,
+            point.y * canvas.height,
+            4,
+            0,
+            Math.PI * 2
+          );
+
+          ctx.fillStyle = "#00ff88";
+          ctx.fill();
+
+        }
+
+        status.textContent =
+          `Pose detected: ${landmarks.length} estimated landmarks`;
+
+        console.log(result);
+
+      } catch (error) {
+
+        status.textContent = String(error);
+        console.error(error);
+
+      }
+
+    };
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Add to existing root .gitignore (do not blindly overwrite it)
+**/.venv/
+**/.venv-release/
+**/node_modules/
+**/__pycache__/
+**/*.pyc
+**/dist/
+**/.env
+**/.env.*
+server/uploads/
+server/outputs/
+server/models/
+client/public/wasm/
+client/public/models/
+*.zip

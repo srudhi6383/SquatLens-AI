@@ -1,0 +1,36 @@
+# Frontend
+node_modules/
+dist/
+
+# Python
+.venv/
+.venv-release/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Generated video files
+uploads/
+outputs/
+*.mp4
+*.mov
+*.avi
+*.webm
+
+# IDE and OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+server/uploads/
+server/outputs/
+server/models/
+client/public/wasm/
+client/public/models/
+*.zip
+
