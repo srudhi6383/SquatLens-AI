@@ -11,7 +11,6 @@ MIN_MATCH = 0.70
 MIN_PEAK_MARGIN = 0.06
 MAX_MISSING = 5
 
-
 def seed_frame(video_path: Path) -> bytes:
     cap = cv2.VideoCapture(str(video_path))
     try:
@@ -24,7 +23,6 @@ def seed_frame(video_path: Path) -> bytes:
         return encoded.tobytes()
     finally:
         cap.release()
-
 
 class HubTracker:
     """Fixed anchor + recent high-quality patch with a backward-match check."""
@@ -115,7 +113,6 @@ class HubTracker:
         if (anchor_ok and a_score >= 0.80) or (recent_ok and r_score >= 0.86):
             self.recent = patch
         return point, score, status
-
 
 def track_bar_path(video_path: Path, x: float, y: float, radius_fraction: float = 0.055):
     cap = cv2.VideoCapture(str(video_path))

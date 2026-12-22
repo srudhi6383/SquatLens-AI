@@ -7,44 +7,35 @@ import PoseOverlay from "../components/PoseOverlay";
 export default function PoseAnalysisTest() {
 
   const videoRef = useRef<HTMLVideoElement>(null);
-
   const [file, setFile] = useState<File | null>(null);
   const [videoUrl, setVideoUrl] = useState("");
   const [analysis, setAnalysis] =
     useState<PoseAnalysis | null>(null);
-
   const [progress, setProgress] = useState(0);
   const [processing, setProcessing] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
-
     return () => {
       if (videoUrl) {
         URL.revokeObjectURL(videoUrl);
       }
     };
-
   }, [videoUrl]);
 
   async function handleAnalyze() {
-
     if (!file) return;
-
     setProcessing(true);
     setProgress(0);
     setError("");
     setAnalysis(null);
 
     try {
-
       const result = await analyzeVideoPose(
         file,
         setProgress
       );
-
       setAnalysis(result);
-
     } catch (err) {
 
       setError(
@@ -52,57 +43,41 @@ export default function PoseAnalysisTest() {
           ? err.message
           : "Pose analysis failed."
       );
-
     } finally {
-
       setProcessing(false);
     }
   }
 
   function downloadJSON() {
-
     if (!analysis) return;
-
     const blob = new Blob(
       [JSON.stringify(analysis, null, 2)],
       { type: "application/json" }
     );
 
     const url = URL.createObjectURL(blob);
-
     const link = document.createElement("a");
     link.href = url;
     link.download = "pose_analysis.json";
-
     link.click();
-
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   return (
-
     <main style={{ padding: 24 }}>
-
       <h1>SquatLens AI</h1>
-      <p>
-        Upload a side-view squat video to test pose tracking.
-      </p>
-
+      <p> Upload a side-view squat video to test pose tracking. </p>
       <input
         type="file"
         accept=".mp4,.webm"
         disabled={processing}
         onChange={event => {
-
           const selected = event.target.files?.[0];
-
           if (!selected) return;
-
           setFile(selected);
           setAnalysis(null);
           setProgress(0);
           setError("");
-
           setVideoUrl(
             URL.createObjectURL(selected)
           );
@@ -123,7 +98,6 @@ export default function PoseAnalysisTest() {
               ? "Initializing pose analysis..."
               : `Processing: ${progress}%`}
           </p>
-
           <progress
             value={progress}
             max={100}
@@ -156,7 +130,6 @@ export default function PoseAnalysisTest() {
               height: "auto"
             }}
           />
-
           {analysis && (
             <PoseOverlay
               videoRef={videoRef}
@@ -168,23 +141,18 @@ export default function PoseAnalysisTest() {
 
       {analysis && (
         <section>
-
           <h2>Pose Analysis Results</h2>
           <p>Landmarks are model estimates.</p>
-
           <ul>
             <li>
               Total samples: {analysis.total_samples}
             </li>
-
             <li>
               Single pose: {analysis.single_pose_samples}
             </li>
-
             <li>
               No pose: {analysis.no_pose_samples}
             </li>
-
             <li>
               Multiple poses: {analysis.multiple_pose_samples}
             </li>
@@ -193,10 +161,8 @@ export default function PoseAnalysisTest() {
           <button onClick={downloadJSON}>
             Download Pose JSON
           </button>
-
         </section>
       )}
-
     </main>
   );
 }

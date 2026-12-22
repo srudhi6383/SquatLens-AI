@@ -8,7 +8,6 @@ from pathlib import Path
 from math import isfinite
 import json
 import cv2
-
 from app.services.movement_service import analyze_movement, pixel_point
 from app.services.bar_tracking_service import track_bar_path
 
@@ -16,7 +15,6 @@ from app.services.bar_tracking_service import track_bar_path
 SKILL_PATH = Path(__file__).resolve().parents[3] / "skills" / "squat_rules.json"
 RESULTS = ("meets_standard", "does_not_meet_standard", "cannot_assess")
 KINDS = {"signed_interval", "verified_observation", "measurement_only", "always_cannot_assess"}
-
 
 def load_skill(path=SKILL_PATH):
     try:
@@ -42,10 +40,8 @@ def load_skill(path=SKILL_PATH):
             raise RuntimeError("Assessment skill rule is invalid.") from exc
     return skill
 
-
 def number(value):
     return type(value) in (float, int) and isfinite(value)
-
 
 def interval_result(low, high, operator, boundary):
     """Apply the skill's comparison, not a threshold written into the service."""
@@ -61,7 +57,6 @@ def interval_result(low, high, operator, boundary):
         return "cannot_assess"
     yes, no = outcomes[operator]
     return RESULTS[0] if yes else RESULTS[1] if no else RESULTS[2]
-
 
 def evaluate_rule(rule, gates, intervals=None, observations=None):
     config = rule["evaluation"]
@@ -80,7 +75,6 @@ def evaluate_rule(rule, gates, intervals=None, observations=None):
             return RESULTS[1], missing
     return "cannot_assess", missing
 
-
 def evidence(key, value, unit, timestamp=None, frame=None, sample=None,
              kind="derived", uncertainty="", provenance="automatic"):
     return {
@@ -89,11 +83,9 @@ def evidence(key, value, unit, timestamp=None, frame=None, sample=None,
         "observation_type": kind, "uncertainty": uncertainty, "provenance": provenance,
     }
 
-
 def pose_evidence(rep, key, value, unit):
     return evidence(key, value, unit, rep["bottom_timestamp_s"], sample=rep["bottom_sample"],
                     uncertainty="Derived from estimated 2D joints at requested browser seek time; not exact anatomy or a floor-calibrated measurement.")
-
 
 def bar_evidence(rep, bar):
     if not bar:
@@ -120,7 +112,6 @@ def bar_evidence(rep, bar):
                                     uncertainty="Image-match candidate; not ground truth."))
     return records, points
 
-
 def read_bands(review, height):
     def band(key):
         value = review.get(key)
@@ -130,7 +121,6 @@ def read_bands(review, height):
         return value
     return band("hip_crease_y_range_px"), band("patella_top_y_range_px")
 
-
 def check_frame(review, rep, fps, total):
     i = review.get("frame_index")
     if type(i) is not int or not 0 <= i < total:
@@ -139,7 +129,6 @@ def check_frame(review, rep, fps, total):
     if not rep["start_timestamp_s"]-0.0001 <= t <= rep["end_timestamp_s"]+0.0001:
         raise ValueError("Manual review frame must be inside the selected rep candidate.")
     return i, round(t, 4)
-
 
 def depth_review(review, rep, meta):
     i, t = check_frame(review, rep, meta["fps"], meta["total_frames"])
@@ -158,7 +147,6 @@ def depth_review(review, rep, meta):
                  provenance="manual_review")
     e["inputs"] = {"hip_crease_y_range_px": hip, "patella_top_y_range_px": patella}
     return [e], gates, {"depth_margin_px": (low, high)}
-
 
 def qualitative_review(review, rule, rep, meta, bar, bar_points):
     i, t = check_frame(review, rep, meta["fps"], meta["total_frames"])
@@ -188,7 +176,6 @@ def qualitative_review(review, rule, rep, meta, bar, bar_points):
                       uncertainty="Human visual review of the candidate rep, not an automated classification; hidden anatomy/contact and reviewer error remain possible.",
                       provenance="manual_review")
     return [record], common, {key: value}
-
 
 def assessment_from_evidence(pose, bar, meta, reviews=None, *, skill_path=SKILL_PATH):
     skill = load_skill(skill_path)
@@ -297,7 +284,6 @@ def assessment_from_evidence(pose, bar, meta, reviews=None, *, skill_path=SKILL_
         "video_metadata": meta, "movement": movement, "bar_path": bar,
         "findings": findings,
     }
-
 
 def assess_video(video_path, payload, *, skill_path=SKILL_PATH):
     if not isinstance(payload, dict) or not isinstance(payload.get("pose_analysis"), dict):

@@ -54,31 +54,25 @@ function waitForVideoEvent(
 ): Promise<void> {
 
   return new Promise((resolve, reject) => {
-
     const cleanup = () => {
       clearTimeout(timer);
       video.removeEventListener(event, onSuccess);
       video.removeEventListener("error", onError);
     };
-
     const onSuccess = () => {
       cleanup();
       resolve();
     };
-
     const onError = () => {
       cleanup();
       reject(new Error("Unable to decode video."));
     };
-
     const timer = setTimeout(() => {
       cleanup();
       reject(new Error(`Video ${event} timed out.`));
     }, 15000);
-
     video.addEventListener(event, onSuccess);
     video.addEventListener("error", onError);
-
     action();
   });
 }
@@ -87,27 +81,20 @@ export async function analyzeVideoPose(
   file: File,
   onProgress: (progress: number) => void
 ): Promise<PoseAnalysis> {
-
   if (file.size > 100_000_000) {
     throw new Error("Video exceeds 100 MB.");
   }
-
   if (!/\.(mp4|webm)$/i.test(file.name)) {
     throw new Error("Only MP4 and WebM are supported.");
   }
-
   const video = document.createElement("video");
-
   video.preload = "auto";
   video.muted = true;
   video.playsInline = true;
-
   const url = URL.createObjectURL(file);
-
   let detector: PoseLandmarker | null = null;
 
   try {
-
     await waitForVideoEvent(
       video,
       "loadeddata",
@@ -115,7 +102,6 @@ export async function analyzeVideoPose(
         video.src = url;
       }
     );
-
     const duration = video.duration;
     const width = video.videoWidth;
     const height = video.videoHeight;
@@ -134,7 +120,6 @@ export async function analyzeVideoPose(
 
     const vision =
       await FilesetResolver.forVisionTasks("/wasm");
-
     detector = await PoseLandmarker.createFromOptions(
       vision,
       {
@@ -153,17 +138,13 @@ export async function analyzeVideoPose(
     );
 
     const frames: PoseFrame[] = [];
-
     const totalSamples = Math.ceil(
       duration * SAMPLE_RATE
     );
 
     for (let i = 0; i < totalSamples; i++) {
-
       const timestamp = i / SAMPLE_RATE;
-
       if (Math.abs(video.currentTime - timestamp) > 0.001) {
-
         await waitForVideoEvent(
           video,
           "seeked",
@@ -176,7 +157,6 @@ export async function analyzeVideoPose(
       if (video.readyState < 2) {
         throw new Error("Video frame is unavailable.");
       }
-
       const result = detector.detectForVideo(
         video,
         Math.round(timestamp * 1000)
@@ -186,42 +166,31 @@ export async function analyzeVideoPose(
       let landmarks: PoseFrame["landmarks"] = null;
 
       if (result.landmarks.length === 1) {
-
         status = "single_pose";
         landmarks = {};
-
         const pose = result.landmarks[0];
-
         for (const [name, index] of Object.entries(LANDMARKS)) {
-
           const point = pose[index];
-
           if (
             !Number.isFinite(point.x) ||
             !Number.isFinite(point.y)
           ) continue;
-
           const visibility = Number.isFinite(point.visibility)
             ? point.visibility
             : null;
-
           landmarks[name] = {
             x: point.x,
             y: point.y,
             visibility,
-
             usable:
               visibility !== null &&
               visibility >= MIN_VISIBILITY &&
               point.x >= 0 && point.x < 1 &&
               point.y >= 0 && point.y < 1,
-
             observation_type: "pose_estimated"
           };
         }
-
       } else if (result.landmarks.length > 1) {
-
         status = "multiple_poses";
       }
 
@@ -249,26 +218,20 @@ export async function analyzeVideoPose(
       height,
       sample_rate: SAMPLE_RATE,
       timestamp_source: "requested_browser_seek_time",
-
       total_samples: frames.length,
-
       single_pose_samples: frames.filter(
         f => f.status === "single_pose"
       ).length,
-
       no_pose_samples: frames.filter(
         f => f.status === "no_pose"
       ).length,
-
       multiple_pose_samples: frames.filter(
         f => f.status === "multiple_poses"
       ).length,
-
       frames
     };
 
   } finally {
-
     detector?.close();
     video.pause();
     video.removeAttribute("src");

@@ -3,16 +3,13 @@ Place beside movement_service.py or in server/tests; run with unittest.
 """
 import math
 import unittest
-
 try:
     from app.services.movement_service import analyze_movement, joint_angle, pixel_point, smooth_at
 except ModuleNotFoundError:
     from movement_service import analyze_movement, joint_angle, pixel_point, smooth_at
 
-
 def point(x, y):
     return {"x": x, "y": y, "visibility": 0.95, "usable": True, "observation_type": "pose_estimated"}
-
 
 def fixture(angles, side="left", missing=()):
     frames = []
@@ -29,7 +26,6 @@ def fixture(angles, side="left", missing=()):
                        "landmarks": None if i in missing else landmarks})
     return {"width": 1000, "height": 1000, "duration": len(angles) / 15,
             "sample_rate": 15, "timestamp_source": "requested_browser_seek_time", "frames": frames}
-
 
 class MovementTests(unittest.TestCase):
     def test_right_angle_and_degenerate_input(self):
@@ -74,7 +70,6 @@ class MovementTests(unittest.TestCase):
         data["frames"][2]["timestamp_s"] = 0
         with self.assertRaises(ValueError):
             analyze_movement(data)
-
 
 if __name__ == "__main__":
     unittest.main()

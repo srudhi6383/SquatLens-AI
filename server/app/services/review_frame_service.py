@@ -2,7 +2,6 @@
 from pathlib import Path
 import cv2
 
-
 def extract_review_frame(video_path: Path, frame_index: int) -> bytes:
     if frame_index < 0:
         raise ValueError("Frame index must be non-negative.")

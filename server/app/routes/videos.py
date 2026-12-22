@@ -2,11 +2,9 @@ from pathlib import Path
 from uuid import UUID, uuid4
 from threading import Lock
 import time
-
 from fastapi import APIRouter, UploadFile, File, HTTPException
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
-
 from app.config import UPLOAD_DIR, ALLOWED_EXTENSIONS, MAX_FILE_SIZE
 from app.services.video_service import get_video_metadata
 from app.services.movement_service import analyze_movement
@@ -22,7 +20,6 @@ MAX_STORED_BYTES = 400_000_000
 storage_lock = Lock()
 video_work_lock = Lock()
 
-
 def managed_uploads():
     for path in UPLOAD_DIR.iterdir():
         if not path.is_file() or path.suffix.lower() not in ALLOWED_EXTENSIONS:
@@ -33,7 +30,6 @@ def managed_uploads():
         except ValueError:
             continue
 
-
 def _cleanup_unlocked():
     cutoff = time.time() - UPLOAD_TTL_SECONDS
     for path in managed_uploads():
@@ -43,7 +39,6 @@ def _cleanup_unlocked():
         except OSError:
             # A temporary file lock should not crash the service.
             continue
-
 
 def cleanup_expired_uploads():
     # Never expire files while a decoder is working or an upload is being written.
@@ -104,7 +99,6 @@ def upload_video(file: UploadFile = File(...)):
     finally:
         video_work_lock.release()
 
-
 def find_uploaded_video(video_id: UUID):
     with storage_lock:
         _cleanup_unlocked()
@@ -115,7 +109,6 @@ def find_uploaded_video(video_id: UUID):
                 return path
     raise HTTPException(404, "Video not found or expired; upload it again.")
 
-
 @router.post("/movement")
 def calculate_movement(payload: dict):
     try:
@@ -123,16 +116,13 @@ def calculate_movement(payload: dict):
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
 
-
 class BarSeed(BaseModel):
     x: float = Field(ge=0, le=1)
     y: float = Field(ge=0, le=1)
 
-
 def begin_video_work():
     if not video_work_lock.acquire(blocking=False):
         raise HTTPException(429, "Demo is processing another request. Please retry shortly.")
-
 
 @router.get("/{video_id}/bar-seed-frame")
 def get_bar_seed_frame(video_id: UUID):
@@ -144,7 +134,6 @@ def get_bar_seed_frame(video_id: UUID):
     finally:
         video_work_lock.release()
 
-
 @router.post("/{video_id}/bar-path")
 def analyze_bar_path(video_id: UUID, payload: BarSeed):
     begin_video_work()
@@ -154,7 +143,6 @@ def analyze_bar_path(video_id: UUID, payload: BarSeed):
         raise HTTPException(422, str(exc)) from exc
     finally:
         video_work_lock.release()
-
 
 @router.post("/{video_id}/assessment")
 def assess_squat_video(video_id: UUID, payload: dict):
@@ -167,7 +155,6 @@ def assess_squat_video(video_id: UUID, payload: dict):
         raise HTTPException(500, str(exc)) from exc
     finally:
         video_work_lock.release()
-
 
 @router.get("/{video_id}/review-frame/{frame_index}")
 def get_review_frame(video_id: UUID, frame_index: int):

@@ -4,12 +4,10 @@ import math
 from pathlib import Path
 import tempfile
 import unittest
-
 from app.services.assessment_service import (
     assessment_from_evidence, evaluate_rule, interval_result, load_skill,
 )
 from app.services.movement_service import analyze_movement
-
 
 def fixture(no_pose=False):
     angles = [178]*7 + [145]*5 + [100]*8 + [145]*5 + [178]*8
@@ -31,7 +29,6 @@ def fixture(no_pose=False):
     meta = {"width": 1000, "height": 1000, "fps": 30, "total_frames": len(angles)*2}
     return pose, meta
 
-
 def depth(pose, hip, patella, confirmed=True):
     rep = analyze_movement(pose)["repetitions"][0]
     return {"rep_id": 1, "rule_id": "SQ01", "frame_index": 2*rep["bottom_sample"],
@@ -39,10 +36,8 @@ def depth(pose, hip, patella, confirmed=True):
             "side_view_confirmed": True, "level_floor_confirmed": True,
             "bottom_confirmed": True, "landmarks_confirmed": confirmed, "bands_confirmed": True}
 
-
 def finding(result, rule, rep=1):
     return next(f for f in result["findings"] if f["rule_id"] == rule and f["rep_id"] == rep)
-
 
 class AssessmentTests(unittest.TestCase):
     def setUp(self):
@@ -131,7 +126,6 @@ class AssessmentTests(unittest.TestCase):
         review["frame_index"] = -1
         with self.assertRaises(ValueError):
             assessment_from_evidence(self.pose, None, self.meta, [review])
-
 
 if __name__ == "__main__":
     unittest.main()

@@ -6,10 +6,10 @@ A lifter or coach can review a set without manually scrubbing every frame or rel
 
 ## Time and cost
 
-- **Actual active build time:** [REPLACE WITH YOUR ACTUAL MEASURED OR HONESTLY ESTIMATED ACTIVE TIME BEFORE SUBMISSION].
+- **Actual active build time:** Approximately 4-5 hours (retrospective estimate), including planning, development, debugging, testing, documentation and deployment.
 - **Build cost:** No separately metered inference API, database or paid hosting was used for the local prototype. Existing development hardware, Internet and any existing ChatGPT subscription are not zero-cost resources; they are excluded from incremental cloud/API spend.
 - **Per-video cost (local):** approximately $0 in external API charges; processing uses browser CPU, backend CPU, local storage and electricity. Actual latency depends on duration, resolution, browser and hardware. No specific processing-time or hosted-cost benchmark is claimed.
-- **Hosted reviewer demo:** [FILL IN THE ACTUAL SELECTED HOSTING PLAN AND INCREMENTAL CHARGE AFTER DEPLOYMENT]. No metered ML API is required. CPU time, bandwidth and instance plan determine hosted costs. Free tier limits and any actual bill must be checked before submitting.
+- **Hosted reviewer demo:** Deployed on Render using a Free Docker Web Service. No metered AI inference API or paid database is required. Incremental hosting cost is $0, subject to free-tier usage limits. The service may experience cold starts and temporary uploaded files may be lost on restart.
 
 ## Key engineering decisions
 
@@ -42,10 +42,13 @@ The evaluator reloads the skill per request. Regression tests demonstrate a hypo
 | Bar tracker regression | Reproduced 38/235 candidate coverage with a fixed first-frame template, improved to 235/235 on the supplied sample; visually inspected 15 sampled frames including both bottoms. |
 | Deliberately unsuitable clip (ceiling-only crop from the common sample) | MediaPipe unexpectedly reported one pose 119/119 times. Movement detector produced zero complete reps; two set-level unknown findings, no fabricated passes/failures. UI changed to hide overlays when no rep candidate exists. |
 | Automated regressions | 8 movement tests, 8 adaptive bar tracker tests, 11 assessment tests passed in the test environment (27 total). Exact frame extraction, UI workflow, production build, mobile layout, report exports and review save/remove wiring were also checked. |
+| Render hosted application, newly uploaded common sample | Successful password-protected upload and analysis. 2 rep candidates, 34 findings, 113/119 single-pose samples, estimated bottoms at 2.13s and 6.13s, and 100% candidate bar tracking coverage. All automatic verdicts remained Cannot assess. |
 
-Release preparation: a fresh Linux Python 3.12 virtual environment with the reduced pinned runtime dependencies passed all 27 regression tests. A separate FastAPI test harness (with reconstructed configuration/video-metadata utilities and a minimal static HTML asset) reproduced upload, common-sample assessment, review-frame retrieval, shared-password authentication and idle-file expiry. The full Docker image and actual hosted service have not yet been built or tested; verify them on the final repository before submission.
+Release preparation: a fresh Linux Python 3.12 virtual environment with the reduced pinned runtime dependencies passed all 27 regression tests. A separate FastAPI test harness (with reconstructed configuration/video-metadata utilities and a minimal static HTML asset) reproduced upload, common-sample assessment, review-frame retrieval, shared-password authentication and idle-file expiry. 
+The Docker image was successfully built and deployed on Render. The hosted common-sample upload and analysis flow was verified successfully.
 
 All test artifacts are labeled. The unsuitable video is a deliberately cropped derivative, not a second independent source. Simulated review inputs tested application wiring only; they are not real human judgments about technique and were removed before the final reports. Numeric pose/bar estimates are not ground truth. The common sample's anatomy is partly occluded by the weight plate, so shoulder/torso estimates must be treated accordingly.
+
 
 ## Known limits and what I would change next
 

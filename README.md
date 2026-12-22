@@ -4,9 +4,12 @@ A side-view barbell squat review application built for the Novulis Product & Eng
 
 **Evidence over confidence:** the application separates model-estimated landmarks, image-tracking candidates and human-confirmed observations. A missing or uncertain finding is **Cannot assess**, never an invented pass, fail, or injury-risk score.
 
-## Live reviewer demo
+## Live Demo
 
-**Live URL:** [REPLACE AFTER DEPLOYMENT]. The hosted service is intended as a password-protected reviewer demo, not an unrestricted public upload service. Username: `demo`; send the password privately with the application, never in the repo. See [DEPLOYMENT.md](DEPLOYMENT.md).
+https://squatlens-ai.onrender.com/
+
+Username: demo
+Reviewer password will be shared privately.
 
 ## Run locally
 

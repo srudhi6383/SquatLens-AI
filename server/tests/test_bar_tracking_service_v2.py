@@ -5,7 +5,6 @@ import cv2
 import numpy as np
 from app.services.bar_tracking_service import HubTracker, track_bar_path, seed_frame
 
-
 class TrackingTests(unittest.TestCase):
     def setUp(self):
         self.rng = np.random.default_rng(11)
@@ -93,7 +92,6 @@ class TrackingTests(unittest.TestCase):
             self.assertIsNone(result["points"][0]["match_score"])
             self.assertAlmostEqual(result["points"][-1]["x"] * 239, 127, delta=1)
             self.assertTrue(result["review_required"])
-
 
 if __name__ == "__main__":
     unittest.main()

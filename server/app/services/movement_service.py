@@ -18,10 +18,8 @@ OUTLIER_ANGLE_DIFFERENCE = 25.0
 SMOOTH_RADIUS = 2  # +/- 2 samples, median filter, no filling missing centers
 CORE_JOINTS = ("hip", "knee", "ankle")
 
-
 def finite_number(value):
     return isinstance(value, (float, int)) and not isinstance(value, bool) and isfinite(value)
-
 
 def pixel_point(frame, side, joint, width, height):
     if frame.get("status") != "single_pose":
@@ -40,7 +38,6 @@ def pixel_point(frame, side, joint, width, height):
     # Convert normalized x/y into the same unit using actual aspect ratio.
     return x * width, y * height
 
-
 def joint_angle(a, b, c):
     """2D included angle at B, degrees; None for unavailable/degenerate input."""
     if any(point is None for point in (a, b, c)):
@@ -53,7 +50,6 @@ def joint_angle(a, b, c):
     cosine = (u[0] * v[0] + u[1] * v[1]) / denom
     return degrees(acos(max(-1.0, min(1.0, cosine))))
 
-
 def torso_image_angle(shoulder, hip):
     if shoulder is None or hip is None:
         return None
@@ -62,7 +58,6 @@ def torso_image_angle(shoulder, hip):
         return None
     # Angle to IMAGE horizontal; no floor calibration or spinal analysis.
     return degrees(atan2(abs(dy), abs(dx)))
-
 
 def validate_pose(data):
     if not isinstance(data, dict):
@@ -93,7 +88,6 @@ def validate_pose(data):
         previous = t
     return width, height, duration, rate, frames
 
-
 def smooth_at(values, index):
     """Median with a valid center and at least 3 valid neighbors including center.
     Never fill missing centers or present smoothing as observed anatomy.
@@ -103,10 +97,8 @@ def smooth_at(values, index):
     window = [v for v in values[max(0, index - SMOOTH_RADIUS):index + SMOOTH_RADIUS + 1] if v is not None]
     return median(window) if len(window) >= 3 else None
 
-
 def rounded(v, digits=2):
     return None if v is None else round(v, digits)
-
 
 def analyze_movement(data):
     width, height, duration, rate, frames = validate_pose(data)
