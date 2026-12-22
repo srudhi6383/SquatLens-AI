@@ -16,6 +16,6 @@ COPY server/ /app/server/
 COPY skills/ /app/skills/
 COPY --from=frontend /app/client/dist/ /app/client/dist/
 WORKDIR /app/server
-# OpenCV only needs the headless package; one worker keeps demo resource use predictable.
+RUN REQUIRE_DEMO_PASSWORD=0 python -c "from app.main import app; print('FASTAPI IMPORT SUCCESS:', app.title)"
 EXPOSE 10000
-CMD ["sh", "-c", "exec python -m uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-10000} --workers 1"]
+CMD ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "10000", "--workers", "1"]
